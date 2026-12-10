@@ -112,6 +112,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .skip:focus-visible { transform: none; outline-color: var(--color-5); }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text { font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: 0; text-transform: none; font-style: normal; }
@@ -180,7 +185,7 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @layer sections {
 #navigation { position: fixed; inset: 0 0 auto 0; z-index: 50; }
 #navigation .nav__bar { display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--space-1); background: var(--color-1); border-bottom: 1px solid var(--color-6); transition: transform .5s cubic-bezier(.6, 0, .2, 1); }
-#navigation[data-hidden] .nav__bar { transform: translateY(-101%); }
+:root #navigation:where(#navigation[data-8b-hidden]) .nav__bar { transform: translateY(-101%); }
 #navigation .nav__brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-1); font-size: 19px; font-weight: 600; letter-spacing: -0.035em; }
 #navigation .nav__mark { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--color-2); overflow: hidden; }
 #navigation .nav__mark::after { content: ""; position: absolute; inset: 50% 0 0 0; background: var(--color-5); }
@@ -198,6 +203,10 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
   #navigation .nav__menu { display: inline-flex; align-items: center; }
 }
 }
+@layer sections {
+#navigation #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -279,16 +288,6 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
   #opening .op-photo--b { aspect-ratio: 3 / 4.1; height: auto; }
 }
 @media (max-width: 960px) and (min-width: 600px) { #opening .op-chips__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .blob { animation: op-drift 9s ease-in-out infinite alternate; }
-  #opening .b2, #opening .n2 { animation-duration: 11s; animation-direction: alternate-reverse; }
-  #opening .b3, #opening .n3 { animation-duration: 13s; }
-  #opening[data-paused] .blob { animation-play-state: paused; }
-  #opening .op-mark__in { animation: op-rise .95s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op-card-in { animation: op-slide .8s .15s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op-body-in { animation: op-up .8s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
-  #opening .op-chips-in { animation: op-up .8s .32s cubic-bezier(.2, .7, .1, 1) backwards; }
-}
 @keyframes op-drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-16%, 12%) scale(1.14); } }
 @keyframes op-rise { from { transform: translateY(22%); } }
 @keyframes op-slide { from { transform: translateX(36px); } }
@@ -426,14 +425,16 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 #plans .pl-switch { display: flex; justify-content: center; margin: clamp(28px, 4vw, 44px) 0 24px; }
 #plans:not([data-tabs]) .pl-switch { display: none; }
 #plans .pl-tabs { display: inline-flex; border: 1px solid var(--color-2); border-radius: var(--radius-3); overflow: hidden; }
-#plans .pl-tab { position: relative; min-height: 46px; padding: 0 22px; font-size: 15px; font-weight: 600; isolation: isolate; overflow: hidden; transition: color .35s ease; }
+#plans .pl-tab { display: inline-flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; min-height: 46px; padding: 0 22px; font-size: 15px; font-weight: 600; isolation: isolate; overflow: hidden; transition: color .35s ease; }
 #plans .pl-tab + .pl-tab { border-left: 1px solid var(--color-2); }
 #plans .pl-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-5); clip-path: circle(0px at calc(100% - 16px) 50%); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1); }
-#plans .pl-tab[aria-selected="true"] { background: var(--color-2); color: var(--color-1); }
+#plans .pl-tab:has(:checked) { background: var(--color-2); color: var(--color-1); }
+#plans .pl-tab:has(:focus-visible) { outline: 2px solid var(--color-2); outline-offset: 3px; }
 @media (hover: hover) { #plans .pl-tab:hover::before { clip-path: circle(140% at calc(100% - 16px) 50%); } #plans .pl-tab:hover { color: var(--color-2); } }
 #plans .pl-panels { display: grid; gap: 14px; }
 #plans[data-tabs] .pl-panel { grid-area: 1 / 1; }
-#plans[data-tabs] .pl-panel[hidden] { display: grid; visibility: hidden; }
+#plans[data-tabs] .pl-panel { visibility: hidden; }
+#plans:has(#plan-tab-1 :checked) #plan-essentials, #plans:has(#plan-tab-2 :checked) #plan-whole, #plans:has(#plan-tab-3 :checked) #plan-newbuild { visibility: visible; }
 #plans .pl-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr); gap: 14px; }
 #plans .pl-features { padding: clamp(20px, 2.4vw, 32px); }
 #plans .pl-features li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 14px; padding: 16px 0; border-bottom: 1px solid var(--color-6); }
@@ -550,152 +551,236 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 }
 </style>
 
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --motion-clear-pane { syntax: '<number>'; inherits: true; initial-value: 50; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --ease-expo-out: linear(0, 0.1591, 0.2929, 0.4054, 0.5, 0.5796, 0.6464, 0.7027, 0.75, 0.7898, 0.8232, 0.8513, 0.875, 0.8949, 0.9116, 0.9257, 0.9375, 0.9474, 0.9558, 0.9628, 0.9688, 0.9737, 0.9779, 0.9814, 0.9844, 0.9869, 0.989, 0.9907, 0.9922, 0.9934, 0.9945, 0.9954, 0.9961, 0.9967, 0.9972, 0.9977, 0.998, 0.9984, 0.9986, 0.9988, 1); }
-@property --motion-pane { syntax: '<number>'; inherits: false; initial-value: 50; }
-[data-8b-live] [data-8b-motion~="clear"] .m-reeds { --pane: var(--motion-pane); animation: motion-clear 1s var(--ease-power2-inout) both paused; }
-[data-8b-live] [data-8b-motion~="clear"].is-in .m-reeds { animation-play-state: running; }
-@keyframes motion-clear { 0% { --motion-pane: 100; } 100% { --motion-pane: 50; } }
-[data-8b-live] [data-8b-motion~="rise"] { animation: motion-rise .9s var(--ease-expo-out) backwards paused; }
-[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
+html { --motion-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --motion-expo-out: linear(0, 0.1345, 0.2508, 0.3516, 0.4388, 0.5142, 0.5796, 0.6361, 0.685, 0.7274, 0.764, 0.7958, 0.8232, 0.847, 0.8676, 0.8854, 0.9008, 0.9141, 0.9257, 0.9357, 0.9443, 0.9518, 0.9583, 0.9639, 0.9688, 0.973, 0.9766, 0.9797, 0.9825, 0.9848, 0.9869, 0.9886, 0.9902, 0.9915, 0.9926, 0.9936, 0.9945, 0.9952, 0.9959, 0.9964, 0.9969, 0.9973, 0.9977, 0.998, 0.9983, 0.9985, 0.9987, 0.9989, 1); }
+/* clear: on entering (data-8b-enter 82%, the original's clamp(top 82%)), the glass slides from the whole photo back to 50 */
+[data-8b-motion~="clear"] .m-reeds { animation-name: motion-clear-m-reeds---pane; --pane: var(--motion-clear-pane); animation-duration: 1s; animation-delay: 0s; animation-timing-function: var(--motion-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="clear"].is-in .m-reeds { animation-play-state: running; }
+@keyframes motion-clear-m-reeds---pane { 0% { --motion-clear-pane: 100; } 100% { --motion-clear-pane: 50; } }
+/* rise: on entering (data-8b-enter 90%), up from 55% of its own height out of its clip; at rest it keeps no clip */
+[data-8b-motion~="rise"] { animation-name: motion-rise; animation-duration: .9s; animation-timing-function: var(--motion-expo-out); animation-fill-mode: backwards; animation-play-state: paused; }
+[data-8b-motion~="rise"].is-in { animation-play-state: running; }
 @keyframes motion-rise { 0% { translate: 0 55%; clip-path: inset(0% 0% 100% 0%); } 100% { translate: 0 0; clip-path: inset(0% 0% -20% 0%); } }
-[data-8b-live] [data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; }
-[data-8b-live] [data-8b-motion~="glow"] .w { --at: calc(.8 * var(--i) / max(1, var(--n) - 1)); animation: motion-glow linear both; animation-timeline: --motion-glow; animation-range: cover calc(15vh + (50% - 21vh) * var(--at)) cover calc(15vh + (50% - 21vh) * (var(--at) + .2)); }
-@keyframes motion-glow { 0% { opacity: .2; } 100% { opacity: 1; } }
+/* glow: words (data-8b-split="words") light one after another while the top passes 85% of the view and the centre 56%;
+   each word takes a fifth of the range, the starts spread over the first four fifths (--i of --n) */
+[data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; }
+[data-8b-motion~="glow"] .w { --motion-glow-at: calc(0.8 * var(--i) / max(var(--n) - 1, 1)); animation-name: motion-glow; animation-timeline: --motion-glow; animation-timing-function: linear; animation-fill-mode: both; animation-range: entry calc(15vh + var(--motion-glow-at) * (50% + 29vh)) entry calc(15vh + (var(--motion-glow-at) + 0.2) * (50% + 29vh)); }
+@keyframes motion-glow { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:systems" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+/* Desktop: .sys-room holds the stage (sticky, centred while it fits the view, as the original pinned it) for 72vh per column; its
+   view timeline drives everything. Column count n: --n on the columns; the room's length reads it from the measured row and column
+   widths (an element outside the group has no --n). Each column changes state at three moments of the original timeline
+   (step k at 0.4 + 1.4k of 1.4n + 0.4): it opens at step i - 1 (e1), closes at step i (e2), and all return at step n - 1 (e3). */
+@property --systems-e1 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --systems-e2 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --systems-e3 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #opening .op-statement, [data-8b-live] #opening .op-facts, [data-8b-live] #opening .op-more, [data-8b-live] #opening .op-photos { animation: opening-up .9s cubic-bezier(.2, .7, .1, 1) backwards; }
-[data-8b-live] #opening .op-facts { animation-delay: .14s; }
-[data-8b-live] #opening .op-more { animation-delay: .22s; }
-[data-8b-live] #opening .op-photos { animation-delay: .3s; }
-@keyframes opening-up { from { transform: translateY(28px); } }
-}
-</style>
-<style data-8b-part="scene:systems">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+@keyframes systems-e1 { 0% { --systems-e1: 0; } 100% { --systems-e1: 1; } }
+@keyframes systems-e2 { 0% { --systems-e2: 0; } 100% { --systems-e2: 1; } }
+@keyframes systems-e3 { 0% { --systems-e3: 0; } 100% { --systems-e3: 1; } }
+@keyframes systems-strip { 0% { clip-path: inset(0% 82% 0% 0% round 10px); } 99.998% { clip-path: inset(0% round 10px); } 100% { clip-path: none; } }
+#systems { --systems-ease: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
 @media (min-width: 1024px) {
-  [data-8b-live] #systems::after { content: ""; display: block; height: var(--systems-room, 0px); }
-  [data-8b-live] #systems .sys-stage { position: sticky; top: var(--systems-top, 0px); }
-  [data-8b-live] #systems .sys-row .sys-col { will-change: transform; }
-  [data-8b-live] #systems .sys-spill { position: absolute; top: 18px; bottom: 22px; left: 100%; z-index: 1; overflow: hidden; border-radius: var(--radius-2); }
-  [data-8b-live] #systems .sys-spill img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  #systems .sys-room { view-timeline: --systems-room block; view-timeline-inset: 0; }
+  #systems .sys-room::after { content: ""; display: block; height: calc(72vh * round(var(--systems-row-cw-n, 0) / var(--systems-col-w-n, 1))); }
+  #systems .sys-stage { --systems-top: calc(clamp(0, (100vh - 24px - var(--systems-stage-h, 0px)) / 1px, 1) * (100vh - var(--systems-stage-h, 0px)) / 2); position: sticky; top: var(--systems-top); }
+  #systems .sys-row { container-type: inline-size; }
+  #systems .sys-row > .sys-col {
+    --systems-wide: min(0.6, 0.36 + 0.04 * var(--n));
+    --systems-slim: calc((1 - min(0.6, 0.36 + 0.04 * var(--n))) / max(var(--n) - 1, 1));
+    --systems-first: min(var(--i), 1);
+    --systems-last: min(var(--n) - 1 - var(--i), 1);
+    --systems-u: calc(72vh * var(--n) / (1.4 * var(--n) + 0.4));
+    --systems-o: calc(100vh - var(--systems-top));
+    --systems-at: 0.4; --systems-late: 0; --systems-d: 1;
+    will-change: transform;
+    translate: calc(100cqw * ((var(--i) * var(--systems-slim) - var(--i) / var(--n)) * (1 - var(--systems-e3)) + var(--systems-first) * (var(--systems-wide) - var(--systems-slim)) * (1 - var(--systems-e1)))) 0;
+  }
+  #systems .sys-col > :is(.sys-col__photo:not(.is-copy), .sys-col__text, .sys-col__tags) { --systems-late: 0.58; --systems-d: 0.42; opacity: calc(1 - var(--systems-first) + var(--systems-first) * var(--systems-e1) + var(--systems-last) * (var(--systems-e3) - var(--systems-e2))); }
+  #systems .sys-col > .sys-col__haze { --systems-at: 0.6; --systems-d: 0.6; opacity: calc(var(--systems-first) * (1 - var(--systems-e1)) + var(--systems-last) * (var(--systems-e2) - var(--systems-e3))); }
+  #systems .sys-col > .sys-col__title { --systems-at: 0.5; --systems-d: 0.8; --systems-stand: calc(var(--systems-first) * (1 - var(--systems-e1)) + var(--systems-last) * (var(--systems-e2) - var(--systems-e3))); translate: 0 calc(var(--systems-stand) * (var(--systems-col-ch, 0px) - 24px - var(--systems-title-y, 0px) + var(--systems-col-y, 0px))); rotate: calc(-90deg * var(--systems-stand)); }
+  #systems .sys-col > .sys-col__photo.is-copy { --systems-at: 0.45; --systems-d: 0.9; position: absolute; top: 18px; bottom: 22px; left: 100%; z-index: 1; width: calc((var(--systems-wide) * var(--n) - 1) * 100% - 18px); aspect-ratio: auto; border-radius: var(--radius-2); clip-path: inset(0% calc(100% * (var(--systems-e2) + var(--systems-first) * (1 - var(--systems-e1)))) 0% 0% round 10px); }
+  #systems .sys-col > .sys-col__photo.is-copy > img { object-position: 62% 50%; }
+  #systems .sys-row > .sys-col, #systems .sys-col > :is(.sys-col__photo, .sys-col__text, .sys-col__tags, .sys-col__haze, .sys-col__title) {
+    animation-name: systems-e1, systems-e2, systems-e3; animation-timeline: --systems-room; animation-timing-function: var(--systems-ease); animation-fill-mode: both;
+    animation-range: cover calc(var(--systems-o) + (1.4 * var(--i) - 1.4 + var(--systems-at) + var(--systems-late)) * var(--systems-u)) cover calc(var(--systems-o) + (1.4 * var(--i) - 1.4 + var(--systems-at) + var(--systems-late) + var(--systems-d)) * var(--systems-u)), cover calc(var(--systems-o) + (1.4 * var(--i) + var(--systems-at)) * var(--systems-u)) cover calc(var(--systems-o) + (1.4 * var(--i) + var(--systems-at) + var(--systems-d)) * var(--systems-u)), cover calc(var(--systems-o) + (1.4 * var(--n) - 1.4 + var(--systems-at) + var(--systems-late)) * var(--systems-u)) cover calc(var(--systems-o) + (1.4 * var(--n) - 1.4 + var(--systems-at) + var(--systems-late) + var(--systems-d)) * var(--systems-u));
+  }
 }
+/* Phones and tablets: each photo opens from a strip of 18% at its left as its column rises from 92% to 38% of the view, the title
+   lying down from standing beside the strip (x: the strip's edge + 16px; y: 12px above the photo's foot, under 20px of margin). */
 @media (max-width: 1023px) {
-  [data-8b-live] #systems .sys-spill { display: none; }
-  [data-8b-live] #systems .sys-row > .sys-col { view-timeline: --systems-item block; view-timeline-inset: 0; }
-  [data-8b-live] #systems .sys-row > .sys-col > .m-frame { animation-name: systems-photo; animation-timeline: --systems-item; animation-range: cover 8vh cover 62vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-  [data-8b-live] #systems .sys-row > .sys-col > .m-text-3 { animation-name: systems-title; animation-timeline: --systems-item; animation-range: cover 8vh cover 62vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+  #systems .sys-col > .sys-col__photo.is-copy { display: none; }
+  #systems .sys-row > .sys-col { container-type: inline-size; view-timeline: --systems-item block; view-timeline-inset: 0; }
+  #systems .sys-col > :is(.sys-col__photo:not(.is-copy), .sys-col__title) { animation-timeline: --systems-item; animation-range: cover 8vh cover 62vh; animation-timing-function: var(--systems-ease); animation-fill-mode: both; }
+  #systems .sys-col > .sys-col__photo:not(.is-copy) { animation-name: systems-strip; }
+  #systems .sys-col > .sys-col__title { animation-name: systems-e1; translate: calc((1 - var(--systems-e1)) * (18cqw + 16px)) calc((1 - var(--systems-e1)) * -32px); rotate: calc((var(--systems-e1) - 1) * 90deg); }
 }
-@keyframes systems-photo { 0% { clip-path: inset(0% 82% 0% 0% round 10px); } 99.998% { clip-path: inset(0% 0% 0% 0% round 10px); } 100% { clip-path: none; } }
-@keyframes systems-title { 0% { translate: calc(18% + 16px) -32px; rotate: -90deg; } 100% { translate: 0 0; rotate: 0deg; } }
+}
 }
 </style>
-<style data-8b-part="scene:houses">
+<style data-8b-part="scene:houses" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
 @property --houses-pane { syntax: '<number>'; inherits: true; initial-value: 100; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #houses .houses__list > .house { position: sticky; top: calc(var(--navigation-h, 72px) + 20px); }
-  [data-8b-live] #houses .houses__list > .house:nth-child(2) { top: calc(var(--navigation-h, 72px) + 34px); }
-  [data-8b-live] #houses .houses__list > .house:nth-child(3) { top: calc(var(--navigation-h, 72px) + 48px); }
-  [data-8b-live] #houses .houses__list > .house:nth-child(4) { top: calc(var(--navigation-h, 72px) + 62px); }
-  [data-8b-live] #houses .houses__list > .house:nth-child(5) { top: calc(var(--navigation-h, 72px) + 76px); }
-  [data-8b-live] #houses .houses__list > .house:nth-child(6) { top: calc(var(--navigation-h, 72px) + 90px); }
-}
+  #houses .houses__list > .house { position: sticky; top: calc(var(--navigation-h, 72px) + 20px); }
+  #houses .houses__list > .house:nth-child(2) { top: calc(var(--navigation-h, 72px) + 34px); }
+  #houses .houses__list > .house:nth-child(3) { top: calc(var(--navigation-h, 72px) + 48px); }
+  #houses .houses__list > .house:nth-child(4) { top: calc(var(--navigation-h, 72px) + 62px); }
+  #houses .houses__list > .house:nth-child(5) { top: calc(var(--navigation-h, 72px) + 76px); }
+  #houses .houses__list > .house:nth-child(6) { top: calc(var(--navigation-h, 72px) + 90px); }
 }
 @layer scenes {
-[data-8b-live] #houses { timeline-scope: --houses-t1, --houses-t2, --houses-t3; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(2) { view-timeline: --houses-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(3) { view-timeline: --houses-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(4) { view-timeline: --houses-t3 block; view-timeline-inset: 0; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .m-frame > .m-reeds { animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t1; transform: none; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t1; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t1; --pane: var(--houses-pane); }
-[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t2; transform: none; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t2; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t2; --pane: var(--houses-pane); }
-[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t3; transform: none; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t3; }
-[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t3; --pane: var(--houses-pane); }
+#houses { timeline-scope: --houses-t1, --houses-t2, --houses-t3; }
+#houses .houses__list > li:nth-of-type(2) { view-timeline: --houses-t1 block; view-timeline-inset: 0; }
+#houses .houses__list > li:nth-of-type(3) { view-timeline: --houses-t2 block; view-timeline-inset: 0; }
+#houses .houses__list > li:nth-of-type(4) { view-timeline: --houses-t3 block; view-timeline-inset: 0; }
+#houses .houses__list > li:nth-of-type(-n+3) > .house__card, #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .m-frame > .m-reeds { animation-timing-function: linear; animation-fill-mode: both; }
+#houses .houses__list > li:nth-of-type(1) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t1; transform: none; }
+#houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t1; }
+#houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t1; --pane: var(--houses-pane); }
+#houses .houses__list > li:nth-of-type(2) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t2; transform: none; }
+#houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t2; }
+#houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t2; --pane: var(--houses-pane); }
+#houses .houses__list > li:nth-of-type(3) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t3; transform: none; }
+#houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t3; }
+#houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t3; --pane: var(--houses-pane); }
 @keyframes houses-article-house-card-scale { 0% { scale: 1; } 100% { scale: 0.93; } }
 @keyframes houses-span-house-shade-opacity { 0% { opacity: 0; } 100% { opacity: 0.6; } }
 @keyframes houses-span-m-reeds---pane { 0% { --houses-pane: 50; } 100% { --houses-pane: 100; } }
 @media (min-width: 761px) {
-  [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 106px); }
-  [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 120px); }
-  [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 134px); }
+  #houses .houses__list > li:nth-of-type(1) > .house__card, #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 106px); }
+  #houses .houses__list > li:nth-of-type(2) > .house__card, #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 120px); }
+  #houses .houses__list > li:nth-of-type(3) > .house__card, #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 134px); }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 98px); }
-  [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 112px); }
-  [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 126px); }
+  #houses .houses__list > li:nth-of-type(1) > .house__card, #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 98px); }
+  #houses .houses__list > li:nth-of-type(2) > .house__card, #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 112px); }
+  #houses .houses__list > li:nth-of-type(3) > .house__card, #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 126px); }
+}
+}
+}
+</style>
+<style data-8b-part="scene:scenes" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --scenes-e1 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --scenes-e2 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --scenes-e3 { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --scenes-show { syntax: 'none | block'; inherits: true; initial-value: none; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+@keyframes scenes-e1 { 0% { --scenes-e1: 0; } 100% { --scenes-e1: 1; } }
+@keyframes scenes-e2 { 0% { --scenes-e2: 0; } 100% { --scenes-e2: 1; } }
+@keyframes scenes-e3 { 0% { --scenes-e3: 0; } 100% { --scenes-e3: 1; } }
+@keyframes scenes-mark { 0%, 100% { --scenes-show: block; } }
+#scenes { --scenes-ease: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --scenes-count: 4; }
+#scenes .sc-room { view-timeline: --scenes-room block; view-timeline-inset: 0; }
+#scenes .sc-room::after { content: ""; display: block; height: calc(75vh * var(--scenes-count)); }
+#scenes .sc-stage { --scenes-top: calc(clamp(0, (100vh - 24px - var(--scenes-stage-h, 0px)) / 1px, 1) * (100vh - var(--scenes-stage-h, 0px)) / 2); position: sticky; top: var(--scenes-top); --scenes-u: calc(75vh * var(--scenes-count) / (1.3 * var(--scenes-count) + 0.3)); --scenes-o: calc(100vh - var(--scenes-top)); }
+#scenes .sc-list > .sc-item, #scenes .sc-list > .sc-item::before, #scenes .sc-photo > .sc-grade, #scenes .sc-marker { animation-timeline: --scenes-room; animation-timing-function: var(--scenes-ease); animation-fill-mode: both; }
+#scenes .sc-list > .sc-item { position: relative; animation-name: scenes-e1, scenes-e2, scenes-e3, scenes-mark; animation-fill-mode: both, both, both, none; animation-range: cover calc(var(--scenes-o) + (1.3 * var(--i) - 1) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--i) - 1 + 1) * var(--scenes-u)), cover calc(var(--scenes-o) + (1.3 * var(--i) + 0.3) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--i) + 0.3 + 1) * var(--scenes-u)), cover calc(var(--scenes-o) + (1.3 * var(--n) - 1) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--n) - 1 + 1) * var(--scenes-u)), cover calc(var(--scenes-o) + (1.3 * var(--i) - 1000 * (1 - min(var(--i), 1))) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--i) + 1.3 + 1000 * (1 - min(var(--n) - 1 - var(--i), 1))) * var(--scenes-u)); opacity: calc(0.62 + 0.38 * (1 - min(var(--i), 1) + min(var(--i), 1) * var(--scenes-e1) - var(--scenes-e2) + var(--scenes-e3))); }
+#scenes .sc-list > .sc-item::before { content: ""; position: absolute; left: 0; width: 0; height: 0; display: var(--scenes-show); anchor-name: --scenes-mark; top: calc(min(var(--n) - 1 - var(--i), 1) * var(--scenes-e2) * (100% + 1px)); animation-name: scenes-e2; animation-range: cover calc(var(--scenes-o) + (1.3 * var(--i) + 0.3) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--i) + 0.3 + 1) * var(--scenes-u)); }
+#scenes .sc-photo > .sc-grade { --scenes-g: calc(sibling-index() - 2); animation-name: scenes-e1, scenes-e2; animation-range: cover calc(var(--scenes-o) + (1.3 * var(--scenes-g) - 1) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--scenes-g) - 1 + 1) * var(--scenes-u)), cover calc(var(--scenes-o) + (1.3 * var(--scenes-g) + 0.3) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--scenes-g) + 0.3 + 1) * var(--scenes-u)); opacity: calc(1 - min(var(--scenes-g), 1) + min(var(--scenes-g), 1) * var(--scenes-e1) - var(--scenes-e2)); }
+#scenes .sc-marker { position-anchor: --scenes-mark; top: calc(anchor(top) + 19px); animation-name: scenes-e1; animation-range: cover calc(var(--scenes-o) + (1.3 * var(--scenes-count) - 1) * var(--scenes-u)) cover calc(var(--scenes-o) + (1.3 * var(--scenes-count) - 1 + 0.6) * var(--scenes-u)); opacity: calc(1 - var(--scenes-e1)); }
 }
 }
 </style>
-<style data-8b-part="scene:scenes">
+<style data-8b-part="scene:process" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --process-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #scenes::after { content: ""; display: block; height: var(--scenes-room, 0px); }
-[data-8b-live] #scenes .sc-stage { position: sticky; top: var(--scenes-top, 0px); }
+@keyframes process-p { 0% { --process-p: 0; } 100% { --process-p: 1; } }
+#process .pr-stair > li:not(:first-child) { view-timeline: --process-cell block; view-timeline-inset: 0; }
+#process .pr-stair > li:not(:first-child) > .pr-step { animation-name: process-p; animation-timeline: --process-cell; animation-range: cover 4vh cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; translate: calc((1 - var(--process-p)) * var(--process-dx, 0px)) calc((1 - var(--process-p)) * var(--process-dy, 0px)); }
+#process .pr-stair > li:nth-of-type(2) > .pr-step { --process-dx: calc(var(--process-cell1-x, 0px) - var(--process-cell2-x, 0px)); --process-dy: calc(var(--process-cell1-y, 0px) - var(--process-cell2-y, 0px)); }
+#process .pr-stair > li:nth-of-type(3) > .pr-step { --process-dx: calc(var(--process-cell2-x, 0px) - var(--process-cell3-x, 0px)); --process-dy: calc(var(--process-cell2-y, 0px) - var(--process-cell3-y, 0px)); }
+#process .pr-stair > li:nth-of-type(4) > .pr-step { --process-dx: calc(var(--process-cell3-x, 0px) - var(--process-cell4-x, 0px)); --process-dy: calc(var(--process-cell3-y, 0px) - var(--process-cell4-y, 0px)); }
+}
 }
 </style>
-<style data-8b-part="scene:process">
+<style data-8b-part="scene:care" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --care-span-care-rail-now-ty { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #process .pr-stair > .pr-cell { view-timeline: --process-cell block; view-timeline-inset: 0; }
-[data-8b-live] #process .pr-stair > .pr-cell + .pr-cell > .pr-step { animation-name: process-step; animation-timeline: --process-cell; animation-range: cover 4vh cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
-@keyframes process-step { 0% { translate: var(--process-x, 0px) var(--process-y, 0px); } 100% { translate: 0px 0px; } }
+#care .care-log { view-timeline: --care-t1 block; view-timeline-inset: 0; }
+#care .care-rail__fill, #care .care-rail__now { animation-range: cover 45vh cover calc(100% - 55vh); animation-timing-function: linear; transform: none; }
+#care .care-rail__fill { animation-name: care-span-care-rail-fill-scale; animation-timeline: --care-t1; animation-fill-mode: both; }
+#care .care-rail__now { animation-timeline: --care-t1; animation-fill-mode: both; translate: 0px calc(var(--care-span-care-rail-now-ty) * (var(--care-m2-y) - var(--care-m1-y))); }
+#care .care-entries > .care-entry { animation-range: cover calc(45vh + clamp(0px, var(--care-entry-y, 0px) - var(--care-log-y, 0px) - 8px, 0.96 * var(--care-log-h, 0px))) cover calc(45vh + clamp(0px, var(--care-entry-y, 0px) - var(--care-log-y, 0px) - 8px, 0.96 * var(--care-log-h, 0px)) + 0.05 * var(--care-log-h, 0px)); animation-name: care-li-care-entry-opacity; animation-timeline: --care-t1; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+@keyframes care-span-care-rail-fill-scale { 0% { scale: 1 0; } 100% { scale: 1; } }
+@keyframes care-span-care-rail-now---care-span-care-rail-now-ty-d { 0% { --care-span-care-rail-now-ty: 1.00986; } 100% { --care-span-care-rail-now-ty: 0; } }
+@keyframes care-span-care-rail-now---care-span-care-rail-now-ty-m { 0% { --care-span-care-rail-now-ty: 1.00881; } 100% { --care-span-care-rail-now-ty: 0; } }
+@keyframes care-li-care-entry-opacity { 0% { opacity: 0.3; } 0.002% { opacity: 0.3028; } 100% { opacity: 1; } }
+@media (min-width: 901px) {
+  #care .care-rail__now { animation-name: care-span-care-rail-now---care-span-care-rail-now-ty-d; }
+}
+@media (max-width: 900px) {
+  #care .care-rail__now { animation-name: care-span-care-rail-now---care-span-care-rail-now-ty-m; }
+}
+}
 }
 </style>
-<style data-8b-part="scene:care">
+<style data-8b-part="scene:stories" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --stories-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #care .care-log { view-timeline: --care-log block; view-timeline-inset: 0; }
-[data-8b-live] #care .care-rail__fill, [data-8b-live] #care .care-rail__now { animation-timeline: --care-log; animation-range: cover 45vh cover calc(100% - 55vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #care .care-rail__fill { animation-name: care-fill; }
-[data-8b-live] #care .care-rail__now { animation-name: care-now; }
-[data-8b-live] #care .care-entries > .care-entry { animation-name: care-entry; animation-timeline: --care-log; animation-range: cover calc(45vh + (100% - 100vh) * var(--care-at, 0)) cover calc(45vh + (100% - 100vh) * (var(--care-at, 0) + .05)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
-@keyframes care-fill { 0% { scale: 1 0; } 100% { scale: 1 1; } }
-@keyframes care-now { 0% { translate: 0px calc(-1 * var(--care-rail, 0px)); } 100% { translate: 0px 0px; } }
-@keyframes care-entry { 0% { opacity: .3; } 100% { opacity: 1; } }
+@keyframes stories-p { 0% { --stories-p: 0; } 100% { --stories-p: 1; } }
+#stories { --stories-d: max(0px, var(--stories-track-sw, 0px) - var(--stories-viewport-cw, 0px)); }
+#stories .st-room { view-timeline: --stories-room block; view-timeline-inset: 0; }
+#stories .st-room::after { content: ""; display: block; height: var(--stories-d); }
+#stories .st-stage { --stories-top: calc(clamp(0, (100vh - 24px - var(--stories-stage-h, 0px)) / 1px, 1) * (100vh - var(--stories-stage-h, 0px)) / 2); position: sticky; top: var(--stories-top); }
+#stories .st-viewport { overflow: clip; }
+#stories .st-track { display: flex; width: max-content; gap: 16px; animation-name: stories-p; animation-timeline: --stories-room; animation-timing-function: linear; animation-fill-mode: both; animation-range: cover calc(100vh - var(--stories-top)) cover calc(100vh - var(--stories-top) + max(1px, var(--stories-d))); translate: calc(-1 * var(--stories-p) * var(--stories-d)) 0; }
+#stories .st-track::after { content: ""; flex: none; width: max(0px, calc(50vw - var(--space-1) - clamp(272px, 29vw, 390px) / 2 - 16px)); }
+#stories .st-card { flex: none; width: clamp(272px, 29vw, 390px); --stories-c: clamp(0, (var(--stories-p) * var(--stories-d) - var(--stories-card-x, 0px) + 0.92 * 100vw) / (var(--stories-card-w, 0px) / 2 + 0.4 * 100vw), 1); }
+#stories .st-card .m-reeds { --pane: calc(100 * (1.5 - min(2 * var(--stories-c) * var(--stories-c), 0.5) - max(1 - 2 * (1 - var(--stories-c)) * (1 - var(--stories-c)), 0.5))); }
+#stories .st-card .st-quote { translate: 0 calc(36px * pow(1 - var(--stories-c), 3)); opacity: calc(1 - 0.6 * pow(1 - var(--stories-c), 3)); }
+}
 }
 </style>
-<style data-8b-part="scene:stories">
+<style data-8b-part="scene:contact" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #stories::after { content: ""; display: block; height: var(--stories-room, 0px); }
-[data-8b-live] #stories .st-stage { position: sticky; top: var(--stories-top, 0px); }
-[data-8b-live] #stories .st-viewport { overflow: clip; }
-[data-8b-live] #stories .st-track { display: flex; width: max-content; gap: 16px; }
-[data-8b-live] #stories .st-card { flex: none; width: clamp(272px, 29vw, 390px); }
-[data-8b-live] #stories .st-track::after { content: ""; flex: none; width: max(0px, calc(50vw - var(--space-1) - clamp(272px, 29vw, 390px) / 2 - 16px)); }
-}
-</style>
-<style data-8b-part="scene:contact">
-@layer scenes {
-[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-panel { view-timeline: --contact-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #contact .ct-title { animation-name: contact-h2-ct-title-scale; animation-timeline: --contact-t1; animation-range: cover 8vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #contact .ct-night { animation-name: contact-div-ct-night-opacity; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
-[data-8b-live] #contact .g1, [data-8b-live] #contact .g2 { animation-name: contact-i-glow-translate; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+#contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+#contact .ct-panel { view-timeline: --contact-t2 block; view-timeline-inset: 0; }
+#contact .ct-title { animation-name: contact-h2-ct-title-scale; animation-timeline: --contact-t1; animation-range: cover 8vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#contact .ct-night { animation-name: contact-div-ct-night-opacity; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+#contact .g1, #contact .g2 { animation-name: contact-i-glow-translate; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
 @keyframes contact-h2-ct-title-scale { 0% { scale: 1.32; } 100% { scale: 1; } }
 @keyframes contact-div-ct-night-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes contact-i-glow-translate { 0% { translate: 24% -18%; } 100% { translate: 0px 0px; } }
 }
-</style>
-<style data-8b-part="scene:footer">
-@layer scenes {
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .blob { animation: op-drift 9s ease-in-out infinite alternate; }
+  #opening .b2, #opening .n2 { animation-duration: 11s; animation-direction: alternate-reverse; }
+  #opening .b3, #opening .n3 { animation-duration: 13s; }
+  #opening .op-mark__in { animation: op-rise .95s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-card-in { animation: op-slide .8s .15s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-body-in { animation: op-up .8s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-chips-in { animation: op-up .8s .32s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-statement, #opening .op-facts, #opening .op-more, #opening .op-photos { animation: op-up .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-facts { animation-delay: .14s; }
+  #opening .op-more { animation-delay: .22s; }
+  #opening .op-photos { animation-delay: .3s; }
+}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Free HTML smart home installer website template with scroll animations and no libraries — Kelvin House","description":"Free HTML smart home installer website template with scroll animations and no libraries (GSAP build included), for home automation installers, electricians and interior technology firms. Dark dusk panels, orange accents and reeded-glass photos. One HTML file, MIT, with AGENTS.md for Claude Code, Cursor and Codex. By 8B.","url":"https://8b.com/templates/kelvin-house/","codeRepository":"https://github.com/8bsite/smart-home-website-template","license":"https://opensource.org/licenses/MIT","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true,"image":"https://8bsite.github.io/smart-home-website-template/previews/desktop.png","author":{"@type":"Organization","name":"8B","url":"https://8b.com/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- navigation: top bar with the brand, six section links, a Book a survey button and a Menu button; full-screen menu with links, phone and email -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-box="navigation@html" data-8b-bar="hide" data-8b-bar-after="88px">
   <div class="nav__bar">
     <a class="nav__brand" href="#opening"><span class="nav__mark" aria-hidden="true"></span><span>Kelvin House</span></a>
     <nav class="nav__links" aria-label="Main">
@@ -707,12 +792,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-link" href="#faq">FAQ</a>
     </nav>
     <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label">Book a survey</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <button class="nav__menu" type="button" popovertarget="menu">Menu</button>
   </div>
-  <div class="menu" id="menu" data-ground="dark" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu" id="menu" data-ground="dark" role="dialog" aria-modal="true" aria-label="Menu" popover>
     <div class="menu__top">
       <span class="m-text-4">Kelvin House</span>
-      <button class="m-icon menu__close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
+      <button class="m-icon menu__close" type="button" aria-label="Close menu" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button>
     </div>
     <nav class="menu__links" aria-label="Menu">
       <a href="#systems">Systems</a>
@@ -756,48 +841,50 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- systems: five tall columns, one per system, each with a photo, name, one sentence and tags (animation: scene:systems) -->
 <section id="systems" data-8b-section="systems">
-  <div class="l-wrap sys-stage">
+  <div class="sys-room">
+  <div class="l-wrap sys-stage" data-8b-box="systems-stage">
     <header class="l-head">
       <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Five systems, one plate</h2>
       <p class="m-text">Each works on its own and better together. We fit what the house needs now and wire for the rest.</p>
     </header>
-    <div class="sys-row" data-8b-items=":scope > .sys-col">
-      <article class="sys-col" id="systems-lighting">
+    <div class="sys-row" data-8b-items data-8b-box="systems-row@section">
+      <article class="sys-col" data-8b-box="systems-col systems-col@section" id="systems-lighting">
         <span class="sys-col__haze" aria-hidden="true"></span>
-        <figure class="m-frame sys-col__photo"><img src="https://images.unsplash.com/photo-1774437290569-4c7061cae2c9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fHNtYXJ0JTIwaG9tZSUyMGxpZ2h0aW5nJTIwbGl2aW5nJTIwcm9vbXxlbnwxfDB8fHwxNzkxNDY3MDEyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=720&q=60" alt="A calm modern room with tall windows, a small bonsai and a strip of light on the wall" width="1600" height="1067" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Lighting scenes</h3>
+        <figure class="m-frame sys-col__photo" data-8b-copies="1"><img src="https://images.unsplash.com/photo-1774437290569-4c7061cae2c9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fHNtYXJ0JTIwaG9tZSUyMGxpZ2h0aW5nJTIwbGl2aW5nJTIwcm9vbXxlbnwxfDB8fHwxNzkxNDY3MDEyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A calm modern room with tall windows, a small bonsai and a strip of light on the wall" width="1600" height="1067" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title" data-8b-box="systems-title">Lighting scenes</h3>
         <p class="m-text sys-col__text">Every circuit dimmable and grouped into scenes you set once: cook, read, film, away.</p>
         <ul class="sys-col__tags"><li class="m-badge">Dimmers</li><li class="m-badge">Scenes</li><li class="m-badge">Sensors</li></ul>
       </article>
-      <article class="sys-col" id="systems-heating">
+      <article class="sys-col" data-8b-box="systems-col systems-col@section" id="systems-heating">
         <span class="sys-col__haze" aria-hidden="true"></span>
-        <figure class="m-frame sys-col__photo"><img src="https://images.unsplash.com/photo-1786779572437-4f6ea0b75298?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dGhlcm1vc3RhdCUyMHdhbGx8ZW58MXwxfHx8MTc5MTQ2Njk3OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A wall thermostat striped with warm shadows from window blinds" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Heating and cooling</h3>
+        <figure class="m-frame sys-col__photo" data-8b-copies="1"><img src="https://images.unsplash.com/photo-1786779572437-4f6ea0b75298?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dGhlcm1vc3RhdCUyMHdhbGx8ZW58MXwxfHx8MTc5MTQ2Njk3OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A wall thermostat striped with warm shadows from window blinds" width="1067" height="1600" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title" data-8b-box="systems-title">Heating and cooling</h3>
         <p class="m-text sys-col__text">Each room on its own schedule, learning how fast it warms, radiators and underfloor in one app.</p>
         <ul class="sys-col__tags"><li class="m-badge">Room zones</li><li class="m-badge">Valves</li><li class="m-badge">Underfloor</li></ul>
       </article>
-      <article class="sys-col" id="systems-shading">
+      <article class="sys-col" data-8b-box="systems-col systems-col@section" id="systems-shading">
         <span class="sys-col__haze" aria-hidden="true"></span>
-        <figure class="m-frame sys-col__photo"><img src="https://images.unsplash.com/photo-1733449299839-5cc7bc29643c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d2luZG93JTIwYmxpbmRzJTIwc3VubGlnaHR8ZW58MXwxfHx8MTc5MTQ2Njk4MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Low sun through a window with half-open blinds" width="974" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Blinds and shading</h3>
+        <figure class="m-frame sys-col__photo" data-8b-copies="1"><img src="https://images.unsplash.com/photo-1733449299839-5cc7bc29643c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d2luZG93JTIwYmxpbmRzJTIwc3VubGlnaHR8ZW58MXwxfHx8MTc5MTQ2Njk4MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Low sun through a window with half-open blinds" width="974" height="1600" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title" data-8b-box="systems-title">Blinds and shading</h3>
         <p class="m-text sys-col__text">Motorised blinds and curtains that follow the sun, close at dusk and open quietly before the alarm.</p>
         <ul class="sys-col__tags"><li class="m-badge">Blinds</li><li class="m-badge">Curtains</li><li class="m-badge">Sun tracking</li></ul>
       </article>
-      <article class="sys-col" id="systems-security">
+      <article class="sys-col" data-8b-box="systems-col systems-col@section" id="systems-security">
         <span class="sys-col__haze" aria-hidden="true"></span>
-        <figure class="m-frame sys-col__photo"><img src="https://images.unsplash.com/photo-1697382608786-bcf4c113b86e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZnJvbnQlMjBkb29yJTIwa2V5cGFkfGVufDF8MXx8fDE3OTE0NjY5ODJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A backlit keypad mounted on a wall beside a door" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Security and access</h3>
+        <figure class="m-frame sys-col__photo" data-8b-copies="1"><img src="https://images.unsplash.com/photo-1697382608786-bcf4c113b86e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZnJvbnQlMjBkb29yJTIwa2V5cGFkfGVufDF8MXx8fDE3OTE0NjY5ODJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A backlit keypad mounted on a wall beside a door" width="1067" height="1600" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title" data-8b-box="systems-title">Security and access</h3>
         <p class="m-text sys-col__text">Keypad and phone entry, cameras you can trust, and a house that locks itself when the last person leaves.</p>
         <ul class="sys-col__tags"><li class="m-badge">Locks</li><li class="m-badge">Cameras</li><li class="m-badge">Alarm</li></ul>
       </article>
-      <article class="sys-col" id="systems-sound">
+      <article class="sys-col" data-8b-box="systems-col systems-col@section" id="systems-sound">
         <span class="sys-col__haze" aria-hidden="true"></span>
-        <figure class="m-frame sys-col__photo"><img src="https://images.unsplash.com/photo-1613136127040-0637229488fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c3BlYWtlciUyMGxpdmluZyUyMHJvb20lMjBzaGVsZnxlbnwxfDF8fHwxNzkxNDY3MDEzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A black speaker on a white wooden cabinet" width="1067" height="1600" loading="lazy"></figure>
-        <h3 class="m-text-3 sys-col__title">Sound and networks</h3>
+        <figure class="m-frame sys-col__photo" data-8b-copies="1"><img src="https://images.unsplash.com/photo-1613136127040-0637229488fe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8c3BlYWtlciUyMGxpdmluZyUyMHJvb20lMjBzaGVsZnxlbnwxfDF8fHwxNzkxNDY3MDEzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A black speaker on a white wooden cabinet" width="1067" height="1600" loading="lazy"></figure>
+        <h3 class="m-text-3 sys-col__title" data-8b-box="systems-title">Sound and networks</h3>
         <p class="m-text sys-col__text">Ceiling and shelf speakers in any room, on a wired network with Wi-Fi that reaches the loft.</p>
         <ul class="sys-col__tags"><li class="m-badge">Multi-room</li><li class="m-badge">Wi-Fi</li><li class="m-badge">Cabling</li></ul>
       </article>
     </div>
+  </div>
   </div>
 </section>
 
@@ -808,7 +895,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Recent houses</h2>
       <p class="m-text">Four of the 320. Every one is still on our aftercare list.</p>
     </header>
-    <ol class="houses__list" data-8b-items=":scope > .house" data-8b-fixed="4">
+    <ol class="houses__list" data-8b-items data-8b-fixed="4">
       <li class="house">
         <article class="house__card">
           <figure class="m-frame house__photo"><img src="https://images.unsplash.com/photo-1563174378-eb133ffacecd?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8YmFybiUyMGNvbnZlcnNpb24lMjBpbnRlcmlvcnxlbnwxfDB8fHwxNzkxNDY3MDQ3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1220&q=60" alt="A bright converted mill with white walls, a glass balustrade and a teal armchair" width="1600" height="1067" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
@@ -863,7 +950,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- scenes: dark section with one living-room photo and four timed scenes; an orange marker walks the list while colour layers regrade the room (animation: scene:scenes) -->
 <section id="scenes" data-8b-section="scenes" data-ground="dark">
-  <div class="l-wrap sc-stage">
+  <div class="sc-room">
+  <div class="l-wrap sc-stage" data-8b-box="scenes-stage">
     <figure class="m-frame sc-photo">
       <img src="https://images.unsplash.com/photo-1721932423849-e9033192b190?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8YnJpZ2h0JTIwbGl2aW5nJTIwcm9vbSUyMGxhcmdlJTIwd2luZG93fGVufDF8MHx8fDE3OTE0NjcwNTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=60" alt="A living room with a sofa, armchairs and two large windows onto a garden" width="1600" height="1067" loading="lazy">
       <span class="sc-grade sc-grade--1" aria-hidden="true"></span>
@@ -874,7 +962,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="sc-copy">
       <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">One plate, four scenes</h2>
       <p class="m-text">The same room, set by one press. We build each scene with you, then the house runs it on time.</p>
-      <ol class="sc-list" data-8b-items=":scope > .sc-item">
+      <ol class="sc-list" data-8b-items data-8b-fixed="4">
         <li class="sc-item"><span class="sc-item__time m-text-4">06:45</span><h3 class="sc-item__name m-text-3">Morning</h3><p class="sc-item__text m-text">Blinds lift to half, the bathroom floor is already warm, kitchen lights come up cool and bright.</p></li>
         <li class="sc-item"><span class="sc-item__time m-text-4">08:30</span><h3 class="sc-item__name m-text-3">Away</h3><p class="sc-item__text m-text">One press by the door: lights off, heating to eco, south blinds down, alarm set.</p></li>
         <li class="sc-item"><span class="sc-item__time m-text-4">18:40</span><h3 class="sc-item__name m-text-3">Evening</h3><p class="sc-item__text m-text">Lamps warm to amber, the hall dims to a glow, blinds close as the street lights come on.</p></li>
@@ -882,6 +970,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </ol>
       <span class="sc-marker" aria-hidden="true"></span>
     </div>
+  </div>
   </div>
 </section>
 
@@ -892,8 +981,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">How a job runs</h2>
       <p class="m-text">Four steps from the first visit to the day the house runs itself. One team the whole way.</p>
     </header>
-    <ol class="pr-stair" data-8b-items=":scope > .pr-cell" data-8b-fixed="4">
-      <li class="pr-cell">
+    <ol class="pr-stair" data-8b-items data-8b-fixed="4">
+      <li class="pr-cell" data-8b-box="process-cell1@section">
         <div class="pr-step">
           <div class="m-surface pr-step__card">
             <h3 class="m-text-3">Survey</h3>
@@ -903,7 +992,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <figure class="m-frame pr-step__photo"><img src="https://images.unsplash.com/photo-1735795798441-89cb505e1970?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8Zmxvb3IlMjBwbGFuJTIwZHJhd2luZ3xlbnwxfDB8fHwxNzkxNDY3MDk3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="House plans spread on a wooden table" width="1600" height="1067" loading="lazy"></figure>
         </div>
       </li>
-      <li class="pr-cell">
+      <li class="pr-cell" data-8b-box="process-cell2@section">
         <div class="pr-step">
           <div class="m-surface pr-step__card">
             <h3 class="m-text-3">Design</h3>
@@ -913,7 +1002,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <figure class="m-frame pr-step__photo"><img src="https://images.unsplash.com/photo-1721244653580-79577d2822a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Zmxvb3IlMjBwbGFuJTIwZHJhd2luZ3xlbnwxfDB8fHwxNzkxNDY3MDk3fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="A line drawing of a four-storey house front and its floor plans" width="1600" height="1036" loading="lazy"></figure>
         </div>
       </li>
-      <li class="pr-cell">
+      <li class="pr-cell" data-8b-box="process-cell3@section">
         <div class="pr-step">
           <div class="m-surface pr-step__card">
             <h3 class="m-text-3">Install</h3>
@@ -923,7 +1012,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <figure class="m-frame pr-step__photo"><img src="https://images.unsplash.com/photo-1676630656246-3047520adfdf?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZWxlY3RyaWNpYW4lMjBpbnN0YWxsaW5nJTIwd2lyaW5nfGVufDF8MHx8fDE3OTE0NjcwNTZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="An engineer fixing a fitting into a wall with a screwdriver" width="1600" height="1082" loading="lazy"></figure>
         </div>
       </li>
-      <li class="pr-cell">
+      <li class="pr-cell" data-8b-box="process-cell4@section">
         <div class="pr-step">
           <div class="m-surface pr-step__card">
             <h3 class="m-text-3">Handover</h3>
@@ -946,36 +1035,36 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-btn" href="#contact"><span class="m-btn__label">Ask about aftercare</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>
       <figure class="m-frame care-photo" data-8b-motion="clear" data-8b-enter="82%"><img src="https://images.unsplash.com/photo-1721333090476-179985e0650c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGVyc29uJTIwYWRqdXN0aW5nJTIwdGhlcm1vc3RhdHxlbnwxfDF8fHwxNzkxNDY3MTQ1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Hands fitting a small white camera to a wall" width="1200" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
     </div>
-    <div class="care-log">
-      <span class="care-rail" aria-hidden="true"><span class="care-rail__fill"></span><span class="care-rail__now"></span></span>
-      <ol class="care-entries" data-8b-items=":scope > .care-entry" data-8b-fixed="6">
-        <li class="care-entry"><p class="care-entry__when m-text-4">Day one</p><div><h3 class="m-text-3">Handover walk-through</h3><p class="m-text">Every plate, every app, every scene, until it feels obvious to everyone in the house.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Week two</p><div><h3 class="m-text-3">A call to tune</h3><p class="m-text">Schedules moved to the routine you actually keep, not the one you guessed at.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Month three</p><div><h3 class="m-text-3">Ready for winter</h3><p class="m-text">Heating curves and blind times shifted as the days get shorter.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Every night</p><div><h3 class="m-text-3">Remote health check</h3><p class="m-text">Each controller, battery and access point checked while you sleep. Most faults are fixed before you notice.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Year one</p><div><h3 class="m-text-3">Annual visit</h3><p class="m-text">Firmware, batteries and a fresh look at what you use and what you never touch.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Year ten</p><div><h3 class="m-text-3">Still on the list</h3><p class="m-text">Parts and labour covered for ten years, then a plan if you want one.</p></div></li>
+    <div class="care-log" data-8b-box="care-log@section">
+      <span class="care-rail" aria-hidden="true" data-8b-box="care-m2@section"><span class="care-rail__fill"></span><span class="care-rail__now" data-8b-box="care-m1@section"></span></span>
+      <ol class="care-entries" data-8b-items data-8b-fixed="6">
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Day one</p><div><h3 class="m-text-3">Handover walk-through</h3><p class="m-text">Every plate, every app, every scene, until it feels obvious to everyone in the house.</p></div></li>
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Week two</p><div><h3 class="m-text-3">A call to tune</h3><p class="m-text">Schedules moved to the routine you actually keep, not the one you guessed at.</p></div></li>
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Month three</p><div><h3 class="m-text-3">Ready for winter</h3><p class="m-text">Heating curves and blind times shifted as the days get shorter.</p></div></li>
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Every night</p><div><h3 class="m-text-3">Remote health check</h3><p class="m-text">Each controller, battery and access point checked while you sleep. Most faults are fixed before you notice.</p></div></li>
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Year one</p><div><h3 class="m-text-3">Annual visit</h3><p class="m-text">Firmware, batteries and a fresh look at what you use and what you never touch.</p></div></li>
+        <li class="care-entry" data-8b-box="care-entry"><p class="care-entry__when m-text-4">Year ten</p><div><h3 class="m-text-3">Still on the list</h3><p class="m-text">Parts and labour covered for ten years, then a plan if you want one.</p></div></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- plans: three plans in tabs, each with features, a price card and a photo -->
-<section id="plans" data-8b-section="plans">
+<section id="plans" data-8b-section="plans" data-tabs="">
   <div class="l-wrap">
     <header class="l-head">
       <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Ways to start</h2>
       <p class="m-text">Fixed prices after the survey. Every plan grows into the next without rewiring.</p>
     </header>
     <div class="pl-switch">
-      <div class="pl-tabs" role="tablist" aria-label="Plans">
-        <button class="pl-tab" type="button" role="tab" id="plan-tab-1" aria-controls="plan-essentials" aria-selected="true">Essentials</button>
-        <button class="pl-tab" type="button" role="tab" id="plan-tab-2" aria-controls="plan-whole" aria-selected="false">Whole house</button>
-        <button class="pl-tab" type="button" role="tab" id="plan-tab-3" aria-controls="plan-newbuild" aria-selected="false">New build</button>
+      <div class="pl-tabs" role="radiogroup" aria-label="Plans">
+        <label class="pl-tab" id="plan-tab-1"><input class="sr-only" type="radio" name="plan" aria-controls="plan-essentials" checked>Essentials</label>
+        <label class="pl-tab" id="plan-tab-2"><input class="sr-only" type="radio" name="plan" aria-controls="plan-whole">Whole house</label>
+        <label class="pl-tab" id="plan-tab-3"><input class="sr-only" type="radio" name="plan" aria-controls="plan-newbuild">New build</label>
       </div>
     </div>
-    <div class="pl-panels" data-8b-items=":scope > .pl-panel">
-      <div class="pl-panel" id="plan-essentials" role="tabpanel" aria-labelledby="plan-tab-1">
+    <div class="pl-panels" data-8b-items>
+      <div class="pl-panel" id="plan-essentials" role="group" aria-labelledby="plan-tab-1">
         <ul class="m-surface pl-features">
           <li><h3 class="m-text-3">Lighting scenes in six rooms</h3><p class="m-text">Dimmers and scenes where you spend the most time.</p></li>
           <li><h3 class="m-text-3">Heating, room by room</h3><p class="m-text">Smart valves on every radiator, one schedule per room.</p></li>
@@ -995,7 +1084,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="m-text-7">Pay in three parts: survey, first fix, handover.</p>
         </div>
       </div>
-      <div class="pl-panel" id="plan-whole" role="tabpanel" aria-labelledby="plan-tab-2">
+      <div class="pl-panel" id="plan-whole" role="group" aria-labelledby="plan-tab-2">
         <ul class="m-surface pl-features">
           <li><h3 class="m-text-3">All five systems</h3><p class="m-text">Lighting, heating, blinds, security and sound, designed together.</p></li>
           <li><h3 class="m-text-3">Network in every room</h3><p class="m-text">Wired points and Wi-Fi from the cellar to the loft.</p></li>
@@ -1015,7 +1104,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="m-text-7">Pay in three parts: survey, first fix, handover.</p>
         </div>
       </div>
-      <div class="pl-panel" id="plan-newbuild" role="tabpanel" aria-labelledby="plan-tab-3">
+      <div class="pl-panel" id="plan-newbuild" role="group" aria-labelledby="plan-tab-3">
         <ul class="m-surface pl-features">
           <li><h3 class="m-text-3">First fix with your builder</h3><p class="m-text">Cables in before the plaster, alongside your electrician.</p></li>
           <li><h3 class="m-text-3">Drawings for site</h3><p class="m-text">A cable schedule and plans the builder can follow.</p></li>
@@ -1041,45 +1130,46 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 
 <!-- stories: dark band with five households as portrait cards on a horizontal track (animation: scene:stories) -->
 <section id="stories" data-8b-section="stories" data-ground="dark">
-  <div class="st-stage">
+  <div class="st-room">
+  <div class="st-stage" data-8b-box="stories-stage">
     <div class="l-wrap">
       <header class="l-head">
         <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Living with it</h2>
         <p class="m-text">Five households, a year or more after handover.</p>
       </header>
     </div>
-    <div class="l-wrap st-viewport">
-      <ul class="st-track" data-8b-items=":scope > .st-card">
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1770319675762-7f7e45fcdfd6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Hannah Bell in glasses, relaxing in a lounge chair at home" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+    <div class="l-wrap st-viewport" data-8b-box="stories-viewport@section">
+      <ul class="st-track" data-8b-items data-8b-box="stories-track@section">
+        <li class="st-card" data-8b-box="stories-card">
+          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1770319675762-7f7e45fcdfd6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Hannah Bell in glasses, relaxing in a lounge chair at home" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
           <div class="st-band">
             <blockquote class="st-quote m-text-5">“We set the evening scene once. Two winters on, nobody touches a switch after six.”</blockquote>
             <p class="st-who m-text-7"><strong>Hannah Bell</strong><span>Chapel Allerton</span></p>
           </div>
         </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1671725501835-afb7bd1f21ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Marcus Odell cooking at a counter in his kitchen" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+        <li class="st-card" data-8b-box="stories-card">
+          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1671725501835-afb7bd1f21ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Marcus Odell cooking at a counter in his kitchen" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
           <div class="st-band">
             <blockquote class="st-quote m-text-5">“The survey found three things our builder had missed. The quote never moved.”</blockquote>
             <p class="st-who m-text-7"><strong>Marcus Odell</strong><span>Roundhay</span></p>
           </div>
         </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1625690988276-0a7b0cdf3d5d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8b2xkZXIlMjBjb3VwbGUlMjBwb3J0cmFpdCUyMGhvbWV8ZW58MXwxfHx8MTc5MTQ2NzEwM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Pat and Ian Firth embracing outside in autumn" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+        <li class="st-card" data-8b-box="stories-card">
+          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1625690988276-0a7b0cdf3d5d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8b2xkZXIlMjBjb3VwbGUlMjBwb3J0cmFpdCUyMGhvbWV8ZW58MXwxfHx8MTc5MTQ2NzEwM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Pat and Ian Firth embracing outside in autumn" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
           <div class="st-band">
             <blockquote class="st-quote m-text-5">“Ian wanted fewer remotes. Now there are none, and the heating bill fell by a third.”</blockquote>
             <p class="st-who m-text-7"><strong>Pat and Ian Firth</strong><span>Otley</span></p>
           </div>
         </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1638570536868-ce6b60163800?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Sofia Varga standing by a sunny window in her flat" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+        <li class="st-card" data-8b-box="stories-card">
+          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1638570536868-ce6b60163800?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Sofia Varga standing by a sunny window in her flat" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
           <div class="st-band">
             <blockquote class="st-quote m-text-5">“They wired a rented flat without chasing a wall, and moved it all when I left.”</blockquote>
             <p class="st-who m-text-7"><strong>Sofia Varga</strong><span>Headingley</span></p>
           </div>
         </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1760776194700-eb1e5db8a702?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=500&q=60" alt="Tom Reyes in a patterned jumper wrapping a parcel in his kitchen" width="1280" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+        <li class="st-card" data-8b-box="stories-card">
+          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1760776194700-eb1e5db8a702?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=630&q=60" alt="Tom Reyes in a patterned jumper wrapping a parcel in his kitchen" width="1280" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
           <div class="st-band">
             <blockquote class="st-quote m-text-5">“The mill walls are a metre thick. Theirs is the first Wi-Fi that works upstairs.”</blockquote>
             <p class="st-who m-text-7"><strong>Tom Reyes</strong><span>Ilkley</span></p>
@@ -1087,6 +1177,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </li>
       </ul>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1098,7 +1189,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text">What people ask on the survey, answered before it.</p>
     </header>
     <div class="fq-grid">
-      <div class="fq-list" data-8b-items=":scope > .fq-item">
+      <div class="fq-list" data-8b-items>
         <details class="fq-item"><summary><span class="fq-q m-text-3">Do you need to chase walls or lift floors?</span><span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a m-text">In most homes, no. We use existing back boxes and ceiling voids, and wireless controls where a cable cannot reach. New builds and renovations get a fully wired system while the walls are open.</p></details>
         <details class="fq-item"><summary><span class="fq-q m-text-3">What happens if the internet goes down?</span><span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a m-text">Everything keeps working. Scenes, schedules and plates run on a controller in the house; the internet only adds the app away from home and our remote checks.</p></details>
         <details class="fq-item"><summary><span class="fq-q m-text-3">Can we keep our switches and radiators?</span><span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a m-text">Usually. Most radiators take a smart valve in minutes, and we can fit dimmers behind your current plates or match new plates to them.</p></details>
@@ -1149,7 +1240,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 </main>
-<!-- footer: three link cards, copyright with the Design: 8B credit, a photo and the full-width wordmark (animation: scene:footer) -->
+<!-- footer: three link cards, copyright with the Design: 8B credit, a photo and the full-width wordmark -->
 <footer id="footer" data-8b-section="footer">
   <div class="l-wrap">
     <div class="ft-cols">
@@ -1193,143 +1284,82 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </div>
   </div>
 </footer>
-<script data-8b-part="section-script:navigation">
-(() => {
-  const nav = document.getElementById('navigation');
-  const bar = nav.querySelector('.nav__bar');
-  const menu = nav.querySelector('#menu');
-  const open = nav.querySelector('.nav__menu');
-  const close = nav.querySelector('.menu__close');
-  const setOffset = () => document.documentElement.style.setProperty('--navigation-h', bar.offsetHeight + 'px');
-  setOffset();
-  addEventListener('resize', setOffset);
-  let last = scrollY, travel = 0;
-  addEventListener('scroll', () => {
-    const y = scrollY, d = y - last;
-    last = y;
-    if (menu.hidden === false) return;
-    if (y < bar.offsetHeight) { travel = 0; nav.removeAttribute('data-hidden'); return; }
-    if (d === 0) return;
-    if ((d > 0) !== (travel > 0)) travel = 0;
-    travel += d;
-    if (travel > 24) nav.setAttribute('data-hidden', '');
-    else if (travel < -12) nav.removeAttribute('data-hidden');
-  }, { passive: true });
-  nav.addEventListener('focusin', () => nav.removeAttribute('data-hidden'));
-  const show = state => {
-    menu.hidden = !state;
-    open.setAttribute('aria-expanded', String(state));
-    if (state) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); open.focus(); }
-  };
-  open.addEventListener('click', () => show(true));
-  close.addEventListener('click', () => show(false));
-  menu.addEventListener('keydown', event => { if (event.key === 'Escape') show(false); });
-  menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => { menu.hidden = true; open.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const section = document.getElementById('opening');
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) section.removeAttribute('data-paused');
-    else section.setAttribute('data-paused', '');
-  }).observe(section);
-})();
-</script>
-<script data-8b-part="section-script:plans">
-(() => {
-  const section = document.getElementById('plans');
-  const tabs = [...section.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  if (!tabs.length || panels.some(panel => !panel)) return;
-  section.setAttribute('data-tabs', '');
-  const select = (index, focus) => {
-    tabs.forEach((tab, i) => {
-      const on = i === index;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
-      panels[i].hidden = !on;
-    });
-    if (focus) tabs[index].focus();
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(i));
-    tab.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      select((i + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true);
-    });
-  });
-  select(0);
-})();
-</script>
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .ct-form');
-  const status = form && form.querySelector('.ct-status');
-  if (!form || !status) return;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    status.hidden = false;
-    form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1343,50 +1373,35 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = typeof Intl.Segmenter === 'function'
-? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
-: text => [...text];
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
-const mode = element.getAttribute('data-8b-split');
-if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
 const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
 while (walker.nextNode()) texts.push(walker.currentNode);
 let index = 0;
@@ -1398,11 +1413,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1413,22 +1425,17 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
 element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
 };
 const pending = [];
 let busy = false;
@@ -1437,236 +1444,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px 100% 0px' });
-(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
-})();
-(() => {
-const kit = window.motionKit;
-kit.track = () => {};
-if (!kit.live) return;
-const named = { top: 0, center: 0.5, bottom: 1 };
-const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
-kit.track = (element, start, end, fn) => {
-const [s0, v0] = point(start), [s1, v1] = point(end);
-let queued = false;
-const run = () => {
-queued = false;
-const box = element.getBoundingClientRect(), vh = innerHeight;
-const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
-fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
 };
-addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
-kit.measure(run);
-};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:systems">
-motionKit.scene('systems', () => {
-  const section = document.getElementById('systems');
-  const stage = section.querySelector('.sys-stage');
-  const row = section.querySelector('.sys-row');
-  const cols = [...row.querySelectorAll(':scope > .sys-col')];
-  const count = cols.length;
-  if (count < 2) return;
-  const desktop = matchMedia('(min-width: 1024px)');
-  const wide = Math.min(0.6, 0.36 + 0.04 * count), rest = 1 / count, slim = (1 - wide) / (count - 1);
-  const hold = 0.4, total = hold + count * (1 + hold);
-  const parts = cols.map(col => {
-    const source = col.querySelector('.sys-col__photo img');
-    const spill = document.createElement('div');
-    spill.className = 'sys-spill';
-    spill.setAttribute('aria-hidden', 'true');
-    spill.style.width = `calc(${((wide - rest) / rest) * 100}% - 18px)`;
-    const image = document.createElement('img');
-    image.src = source.currentSrc || source.src;
-    image.alt = '';
-    spill.append(image);
-    col.append(spill);
-    return {
-      col, spill,
-      title: col.querySelector('.sys-col__title'),
-      haze: col.querySelector('.sys-col__haze'),
-      content: [...col.querySelectorAll('.sys-col__photo, .sys-col__text, .sys-col__tags')]
-    };
-  });
-  const width = (i, k) => (k >= count ? rest : i === k ? wide : slim);
-  const left = (i, k) => { let x = 0; for (let j = 0; j < i; j++) x += width(j, k); return x; };
-  const narrow = (i, k) => k < count && i !== k;
-  const open = (i, k) => k < count && i === k;
-  const ease = t => { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3; };
-  const value = (t, start, duration, state) => {
-    let v = state(0);
-    for (let k = 0; k < count; k++) if (t >= start(k)) v = state(k) + (state(k + 1) - state(k)) * ease((t - start(k)) / duration);
-    return v;
-  };
-  const at = k => hold + k * (1 + hold);
-  let geo = null, from = 0, room = 1;
-  const clear = () => parts.forEach(p => [p.col, p.title, p.haze, p.spill, ...p.content].forEach(node => ['translate', 'rotate', 'opacity', 'clip-path'].forEach(name => node.style.removeProperty(name))));
-  motionKit.measure(() => {
-    if (!desktop.matches) { if (geo) clear(); geo = null; return; }
-    geo = { width: row.clientWidth, lefts: cols.map(col => col.offsetLeft), stands: parts.map(p => p.col.clientHeight - 24 - p.title.offsetTop) };
-    const height = stage.offsetHeight;
-    const top = height > innerHeight - 24 ? 0 : (innerHeight - height) / 2;
-    from = Math.round(motionKit.box(section).y + parseFloat(getComputedStyle(section).paddingTop) - top);
-    room = Math.round(innerHeight * 0.72 * count);
-    motionKit.set(section, { '--systems-top': `${top}px`, '--systems-room': `${room}px` });
-  });
-  motionKit.track(section, 'top 100%', 'bottom 0%', () => {
-    if (!geo) return;
-    const t = total * Math.min(1, Math.max(0, (scrollY - from) / room));
-    parts.forEach((p, i) => {
-      const dx = k => (k >= count ? 0 : left(i, k) * geo.width - geo.lefts[i]);
-      p.col.style.translate = `${value(t, at, 1, dx)}px`;
-      const shown = value(t, k => (narrow(i, k + 1) ? at(k) : at(k) + 0.58), 0.42, k => (narrow(i, k) ? 0 : 1));
-      p.content.forEach(node => { node.style.opacity = shown; });
-      p.haze.style.opacity = value(t, k => at(k) + 0.2, 0.6, k => (narrow(i, k) ? 1 : 0));
-      const standing = value(t, k => at(k) + 0.1, 0.8, k => (narrow(i, k) ? 1 : 0));
-      p.title.style.translate = `0px ${standing * geo.stands[i]}px`;
-      p.title.style.rotate = `${standing * -90}deg`;
-      const shut = value(t, k => at(k) + 0.05, 0.9, k => (open(i, k) ? 0 : 100));
-      p.spill.style.clipPath = `inset(0% ${shut}% 0% 0% round 10px)`;
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:scenes">
-motionKit.scene('scenes', () => {
-  const section = document.getElementById('scenes');
-  const stage = section.querySelector('.sc-stage');
-  const items = [...section.querySelectorAll('.sc-list > .sc-item')];
-  const grades = items.map((item, i) => section.querySelector(`.sc-grade--${i + 1}`));
-  const marker = section.querySelector('.sc-marker');
-  const count = items.length;
-  if (count < 2 || !marker) return;
-  const dim = 0.62, step = 1.3;
-  const at = k => 0.3 + (k - 1) * step;
-  const end = at(count), total = end + 1.3;
-  const ease = t => { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3; };
-  const mix = (a, b, t) => a + (b - a) * t;
-  let ys = [], from = 0, room = 1;
-  motionKit.measure(() => {
-    ys = items.map(item => item.offsetTop - items[0].offsetTop + items[0].parentElement.offsetTop - marker.offsetTop + 20);
-    const height = stage.offsetHeight;
-    const top = height > innerHeight - 24 ? 0 : (innerHeight - height) / 2;
-    from = Math.round(motionKit.box(section).y + parseFloat(getComputedStyle(section).paddingTop) - top);
-    room = Math.round(innerHeight * 0.75 * count);
-    motionKit.set(section, { '--scenes-top': `${top}px`, '--scenes-room': `${room}px` });
-  });
-  motionKit.track(section, 'top 100%', 'bottom 0%', () => {
-    const t = total * Math.min(1, Math.max(0, (scrollY - from) / room));
-    const levels = items.map((item, i) => (i ? dim : 1)), shades = grades.map((grade, i) => (i ? 0 : 1));
-    let y = ys[0];
-    for (let k = 1; k < count && t >= at(k); k++) {
-      const e = ease(t - at(k));
-      levels[k - 1] = mix(1, dim, e);
-      levels[k] = mix(dim, 1, e);
-      shades[k - 1] = 1 - e;
-      shades[k] = e;
-      y = mix(ys[k - 1], ys[k], e);
-    }
-    if (t >= end) {
-      const e = ease(t - end);
-      for (let i = 0; i < count - 1; i++) levels[i] = mix(dim, 1, e);
-      shades[count - 1] = 1 - e;
-    }
-    items.forEach((item, i) => { item.style.opacity = levels[i]; });
-    grades.forEach((grade, i) => { if (grade) grade.style.opacity = shades[i]; });
-    marker.style.translate = `0px ${y}px`;
-    marker.style.opacity = t >= end ? 1 - ease((t - end) / 0.6) : 1;
-  });
-});
-</script>
-<script data-8b-part="scene-script:process">
-motionKit.scene('process', () => {
-  const cells = [...document.querySelectorAll('#process .pr-stair > .pr-cell')];
-  motionKit.measure(() => cells.forEach((cell, i) => {
-    if (!i) return;
-    const previous = cells[i - 1];
-    motionKit.set(cell, { '--process-x': `${previous.offsetLeft - cell.offsetLeft}px`, '--process-y': `${previous.offsetTop - cell.offsetTop}px` });
-  }));
-});
-</script>
-<script data-8b-part="scene-script:care">
-motionKit.scene('care', () => {
-  const section = document.getElementById('care');
-  const log = section.querySelector('.care-log');
-  const rail = section.querySelector('.care-rail');
-  const entries = [...log.querySelectorAll('.care-entry')];
-  motionKit.measure(() => {
-    motionKit.set(section, { '--care-rail': `${rail.offsetHeight}px` });
-    entries.forEach(entry => motionKit.set(entry, { '--care-at': Math.min(0.96, Math.max(0, (entry.offsetTop - 8) / log.offsetHeight)) }));
-  });
-});
-</script>
-<script data-8b-part="scene-script:stories">
-motionKit.scene('stories', () => {
-  const section = document.getElementById('stories');
-  const stage = section.querySelector('.st-stage');
-  const viewport = section.querySelector('.st-viewport');
-  const track = section.querySelector('.st-track');
-  const cards = [...track.querySelectorAll(':scope > .st-card')].map(card => ({ card, reeds: card.querySelector('.m-reeds'), quote: card.querySelector('.st-quote'), from: 0, to: 1 }));
-  if (!cards.length) return;
-  const clamp = t => Math.min(1, Math.max(0, t));
-  let from = 0, distance = 0;
-  motionKit.measure(() => {
-    distance = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const height = stage.offsetHeight;
-    const top = height > innerHeight - 24 ? 0 : (innerHeight - height) / 2;
-    from = Math.round(motionKit.box(section).y + parseFloat(getComputedStyle(section).paddingTop) - top);
-    motionKit.set(section, { '--stories-top': `${top}px`, '--stories-room': `${distance}px` });
-    cards.forEach(c => {
-      const box = motionKit.box(c.card);
-      c.from = box.x - innerWidth * 0.92;
-      c.to = box.x + box.w / 2 - innerWidth * 0.52;
-    });
-  });
-  motionKit.track(section, 'top 100%', 'bottom 0%', () => {
-    const x = distance * clamp((scrollY - from) / (distance || 1));
-    track.style.translate = `${-x}px`;
-    cards.forEach(c => {
-      const q = clamp((x - c.from) / (c.to - c.from));
-      motionKit.set(c.reeds, { '--pane': 100 * (1 - (q < 0.5 ? 2 * q * q : 1 - 2 * (1 - q) ** 2)) });
-      const out = 1 - (1 - q) ** 3;
-      c.quote.style.translate = `0px ${36 * (1 - out)}px`;
-      c.quote.style.opacity = 0.4 + 0.6 * out;
-    });
-  });
-});
-</script>
-<script data-8b-part="scene-script:footer">
-motionKit.scene('footer', () => {
-  const section = document.getElementById('footer');
-  motionKit.track(section, 'bottom 110%', 'bottom 101%', progress => {
-    if (progress === 1) section.querySelectorAll('[data-8b-motion]').forEach(block => block.classList.add('is-in'));
-  });
-});
 </script>
 <!-- demo only: link to the template's page on 8b.com -->
 <div style="position:fixed;right:16px;bottom:16px;z-index:2147483647"><a class="m-btn" href="https://8b.com/templates/kelvin-house/" target="_blank" rel="noopener"><span class="m-btn__label">Free 8B template. Get it →</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></div>
