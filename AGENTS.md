@@ -14,16 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__bar` `.nav__menu` `.menu__close`
-  - `section-script:contact`: `.ct-form` `.ct-status`
-  - `scene-script:systems`: `.sys-stage` `.sys-row` `.sys-col` `.sys-col__photo` `.sys-col__title` `.sys-col__haze` `.sys-col__text` `.sys-col__tags`
-  - `scene-script:scenes`: `.sc-stage` `.sc-list` `.sc-item` `.sc-grade--` `.sc-marker`
-  - `scene-script:process`: `.pr-stair` `.pr-cell`
-  - `scene-script:care`: `.care-log` `.care-rail` `.care-entry`
-  - `scene-script:stories`: `.st-stage` `.st-viewport` `.st-track` `.st-card` `.m-reeds` `.st-quote`
-  - `scene-script:footer`: `data-8b-motion`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Kelvin_House` is 12.
 - The wordmark "Kelvin_House" is one text with an underscore and style="--len:12" (the number of characters) that sizes it to fill the width. Keep the length in step with a new name.
 - The five systems sit side by side through a CSS grid and the systems script reads the columns to build the pinned scene; keep the same markup if you add or remove a system, and the pin length follows the count (0.72 of the screen height each).
@@ -38,7 +29,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a survey button in the top bar, Book a home survey button in the opening, the plan buttons, Ask about aftercare and Book a survey in the footer: now #contact; owner's target: your booking calendar URL if you book surveys there, or keep them pointing to the survey form.
 - Call Ravi button in the FAQ side card: now a tel: link to the demo phone number; owner's target: your own phone number in tel: form, and the name of the person who answers.
 - Request a survey button in the contact form: now nothing is sent: the form has action="#" and a script shows the thank-you line; owner's target: your form endpoint (Formspree, Netlify Forms) or your own handler.
-- The form in `#contact` (fields `name`, `email`, `phone`, `postcode`, `plan`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `email`, `phone`, `postcode`, `plan`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Kelvin House (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (28, Unsplash: opening 2, systems 5, houses 4, scenes 1, process 4, care 1, plans 3, stories 5, faq 1, contact 1, footer 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
