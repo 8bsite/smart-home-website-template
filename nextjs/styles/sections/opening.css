@@ -1,0 +1,96 @@
+/* section:opening: from the HTML version's <style data-8b-part="section:opening"> block */
+@layer template.sections {
+#opening { position: relative; isolation: isolate; overflow: clip; }
+#opening .op-one { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: 20px 24px; min-height: 100svh; padding: calc(var(--navigation-h, 72px) + 22px) var(--space-1) 34px; }
+#opening .op-markbox { position: relative; z-index: 2; align-self: end; container-type: inline-size; }
+#opening .op-mark .m-text-6 { display: block; white-space: nowrap; font-size: min(13vw, 100cqi / (var(--len) * 0.46)); }
+#opening .op-card { position: relative; z-index: 2; width: 284px; align-self: end; }
+#opening .op-card-in { display: grid; grid-template-columns: 84px auto; gap: 4px 14px; align-items: center; padding: 8px; }
+#opening .op-card .m-frame { grid-row: span 3; width: 84px; height: 84px; }
+#opening .op-card__name { font-family: var(--font-1); font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+#opening .op-card__role { color: var(--color-4); }
+#opening .op-card .m-btn { min-height: 38px; padding-left: 14px; gap: 10px; font-size: 12.5px; }
+#opening .op-card .m-btn__lamp { width: 26px; height: 26px; }
+#opening .op-panel { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; gap: 28px; padding: clamp(20px, 2.6vw, 32px); min-height: 420px; border-radius: var(--radius-1); color: var(--color-1); }
+#opening .op-glow { position: absolute; inset: 42% 4% 0 4%; z-index: 0; border-radius: var(--radius-1); box-shadow: var(--shadow-1); }
+#opening .op-field, #opening .op-day, #opening .op-night { position: absolute; inset: 0; overflow: hidden; }
+#opening .op-field { z-index: 0; border-radius: var(--radius-1); }
+#opening .field-day { background: linear-gradient(160deg, var(--color-8) 0%, color-mix(in oklab, var(--color-8) 55%, var(--color-9)) 46%, var(--color-9) 100%); }
+#opening .blob { position: absolute; border-radius: 50%; }
+#opening .field-day .b1 { left: 52%; top: -38%; width: 70%; height: 110%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-10) 92%, transparent), transparent); }
+#opening .field-day .b2 { left: 62%; top: 42%; width: 56%; height: 100%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-11) 95%, transparent), transparent); }
+#opening .field-day .b3 { left: -18%; top: 36%; width: 62%; height: 96%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-9) 90%, transparent), transparent); }
+#opening .field-day .b4 { left: 18%; top: -30%; width: 50%; height: 80%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-8) 85%, var(--color-1)), transparent); opacity: .55; }
+#opening .op-body { position: relative; z-index: 2; align-self: end; max-width: 760px; }
+#opening .op-proof { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+#opening .op-faces { display: flex; }
+#opening .op-faces li { width: 40px; height: 40px; margin-right: -10px; border-radius: 50%; border: 2px solid var(--color-1); overflow: hidden; }
+#opening .op-faces img { width: 100%; height: 100%; object-fit: cover; }
+#opening .op-proof p { margin-left: 10px; padding: 5px 12px; border-radius: var(--radius-3); background: color-mix(in oklab, var(--color-12) 48%, transparent); }
+#opening .op-title { font-size: clamp(32px, 4.3vw, 58px); letter-spacing: -0.045em; line-height: 1.02; max-width: 15ch; }
+#opening .op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+#opening .op-social { position: relative; z-index: 2; display: grid; gap: 10px; align-self: center; }
+#opening .op-social .m-icon { background: color-mix(in oklab, var(--color-1) 84%, transparent); }
+#opening .op-chips { position: relative; z-index: 2; grid-column: 1 / -1; }
+#opening .op-chips__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+#opening .op-chip { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 12px; height: 100%; padding: 8px; border-radius: var(--radius-2); background: color-mix(in oklab, var(--color-1) 86%, transparent); color: var(--color-2); transition: background-color .35s ease; }
+#opening .op-chip .m-frame { width: 76px; height: 56px; border-radius: 6px; }
+#opening .op-chip__name { font-family: var(--font-1); font-size: 16px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+@media (hover: hover) { #opening .op-chip:hover { background: var(--color-1); } }
+#opening .op-two { position: relative; min-height: 100svh; color: var(--color-1); }
+#opening .op-dusk { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+#opening .op-night { background: radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--color-5) 46%, transparent), transparent 55%), linear-gradient(170deg, var(--color-12) 0%, color-mix(in oklab, var(--color-12) 70%, var(--color-13)) 100%); }
+#opening .op-night .n1 { left: 48%; top: -30%; width: 70%; height: 90%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-13) 90%, transparent), transparent); }
+#opening .op-night .n2 { left: -20%; top: -20%; width: 60%; height: 80%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-9) 42%, transparent), transparent); }
+#opening .op-night .n3 { left: 58%; top: 62%; width: 60%; height: 70%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-5) 58%, transparent), transparent); }
+#opening .op-day { opacity: 0; transform-origin: 0 0; }
+#opening .op-two-in { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 24px; min-height: 100svh; align-content: center; padding: clamp(96px, 13vh, 140px) var(--space-1) clamp(56px, 8vh, 88px); }
+#opening .op-statement { grid-column: 1 / span 11; max-width: 30ch; }
+#opening .op-facts { grid-column: 1 / span 4; align-self: end; display: grid; gap: 14px; }
+#opening .op-facts li { display: flex; gap: 14px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid color-mix(in oklab, var(--color-1) 18%, transparent); }
+#opening .op-facts li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--color-5); transform: translateY(-2px); }
+#opening .op-facts + .op-more { grid-column: 1 / span 4; align-self: start; }
+#opening .op-photos { grid-column: 6 / -1; grid-row: 2 / span 2; display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-self: end; }
+#opening .op-photo { aspect-ratio: 4 / 3.1; }
+#opening .op-photo--b { aspect-ratio: auto; height: 100%; }
+#opening .op-photo .m-reeds { --pane: 0; }
+@media (max-width: 960px) {
+  #opening .op-one { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: calc(var(--navigation-h, 64px) + 14px) var(--space-1) 20px; }
+  #opening .op-mark .m-text-6 { font-size: min(18vw, 100cqi / (var(--len) * 0.46)); }
+  #opening .op-card { grid-row: 3; width: auto; }
+  #opening .op-card-in { grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 10px; }
+  #opening .op-card .m-frame { grid-row: span 2; width: 56px; height: 56px; }
+  #opening .op-card .m-btn { grid-column: 1 / -1; justify-content: space-between; margin-top: 10px; min-height: 44px; }
+  #opening .op-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 20px; min-height: calc(100svh - var(--navigation-h, 64px) - 48px - (100vw - 2 * var(--space-1)) * 0.156); }
+  #opening .field-day .b1 { left: 50%; top: -78%; width: 80%; height: 100%; }
+  #opening .field-day .b2 { left: 40%; top: 58%; }
+  #opening .op-social { grid-row: 1; display: flex; justify-content: flex-end; align-self: start; }
+  #opening .op-social .m-icon { width: 40px; height: 40px; }
+  #opening .op-body { grid-row: 2; }
+  #opening .op-proof { flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  #opening .op-proof p { margin-left: 0; }
+  #opening .op-chips__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #opening .op-chip { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 6px; }
+  #opening .op-chip .m-frame { width: 44px; height: 40px; }
+  #opening .op-chip__name { font-size: 14px; }
+  #opening .op-two-in { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 88px; padding-bottom: 56px; }
+  #opening .op-statement, #opening .op-facts, #opening .op-facts + .op-more, #opening .op-photos { grid-column: 1; grid-row: auto; }
+  #opening .op-photo--b { aspect-ratio: 3 / 4.1; height: auto; }
+}
+@media (max-width: 960px) and (min-width: 600px) { #opening .op-chips__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) {
+  #opening .blob { animation: op-drift 9s ease-in-out infinite alternate; }
+  #opening .b2, #opening .n2 { animation-duration: 11s; animation-direction: alternate-reverse; }
+  #opening .b3, #opening .n3 { animation-duration: 13s; }
+  #opening[data-paused] .blob { animation-play-state: paused; }
+  #opening .op-mark__in { animation: op-rise .95s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-card-in { animation: op-slide .8s .15s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-body-in { animation: op-up .8s .2s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .op-chips-in { animation: op-up .8s .32s cubic-bezier(.2, .7, .1, 1) backwards; }
+}
+@keyframes op-drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-16%, 12%) scale(1.14); } }
+@keyframes op-rise { from { transform: translateY(22%); } }
+@keyframes op-slide { from { transform: translateX(36px); } }
+@keyframes op-up { from { transform: translateY(28px); } }
+#opening .op-more { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+}

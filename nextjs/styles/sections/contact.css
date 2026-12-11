@@ -1,0 +1,29 @@
+/* section:contact: from the HTML version's <style data-8b-part="section:contact"> block */
+@layer template.sections {
+#contact { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); overflow: clip; border-top: 1px solid var(--color-6); }
+#contact .ct-title { display: block; text-align: center; font-size: clamp(44px, 7.4vw, 108px); transform-origin: 50% 100%; }
+#contact .ct-sub { margin: 18px auto 0; max-width: 46ch; text-align: center; color: var(--color-4); }
+#contact .ct-panel { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); margin-top: clamp(36px, 5vw, 56px); padding: clamp(16px, 3vw, 40px); border-radius: var(--radius-1); overflow: hidden; color: var(--color-1); }
+#contact .ct-day, #contact .ct-night { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+#contact .ct-day { background: linear-gradient(150deg, var(--color-8) 0%, color-mix(in oklab, var(--color-8) 45%, var(--color-9)) 40%, var(--color-9) 72%, color-mix(in oklab, var(--color-9) 70%, var(--color-12)) 100%); }
+#contact .ct-night { opacity: 0; background: radial-gradient(110% 90% at 0% 100%, color-mix(in oklab, var(--color-5) 40%, transparent), transparent 55%), linear-gradient(190deg, var(--color-12), color-mix(in oklab, var(--color-12) 65%, var(--color-13))); }
+#contact .glow { position: absolute; border-radius: 50%; }
+#contact .ct-day .g1 { left: 62%; top: 52%; width: 60%; height: 90%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-11) 90%, transparent), transparent); }
+#contact .ct-day .g2 { left: 58%; top: -50%; width: 60%; height: 80%; background: radial-gradient(closest-side, color-mix(in oklab, var(--color-10) 80%, transparent), transparent); }
+#contact .ct-info { display: flex; flex-direction: column; gap: 24px; }
+#contact .ct-info .m-frame { aspect-ratio: 4 / 3.6; }
+#contact .ct-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+#contact .ct-details dt { margin-bottom: 6px; }
+#contact .ct-details dd { font-size: 15px; line-height: 1.5; }
+#contact .ct-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start; padding: clamp(18px, 2.4vw, 32px); color: var(--color-2); }
+#contact .ct-form h3, #contact .ct-form .ct-wide { grid-column: 1 / -1; }
+#contact .ct-form h3 + p { grid-column: 1 / -1; margin-top: -6px; color: var(--color-4); }
+#contact .ct-form label { display: grid; gap: 6px; }
+#contact .ct-form .m-btn { justify-self: start; }
+#contact .ct-status { grid-column: 1 / -1; padding: 12px 14px; border-radius: var(--radius-3); background: var(--color-3); }
+@media (max-width: 900px) {
+  #contact .ct-panel { grid-template-columns: minmax(0, 1fr); }
+  #contact .ct-form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { #contact .ct-details { grid-template-columns: minmax(0, 1fr); } }
+}

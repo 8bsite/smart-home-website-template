@@ -1,0 +1,30 @@
+/* section:scenes: from the HTML version's <style data-8b-part="section:scenes"> block */
+@layer template.sections {
+#scenes { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-12); color: var(--color-1); }
+#scenes .sc-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 72px); align-items: center; }
+#scenes .sc-photo { aspect-ratio: 4 / 3.3; isolation: isolate; }
+#scenes .sc-grade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+#scenes .sc-grade--1 { mix-blend-mode: overlay; background: linear-gradient(160deg, color-mix(in oklab, var(--color-9) 70%, transparent), color-mix(in oklab, var(--color-10) 55%, transparent)); }
+#scenes .sc-grade--2 { mix-blend-mode: saturation; background: var(--color-4); }
+#scenes .sc-grade--3 { mix-blend-mode: multiply; background: radial-gradient(90% 85% at 30% 65%, var(--color-11), color-mix(in oklab, var(--color-5) 72%, var(--color-13))); }
+#scenes .sc-grade--4 { mix-blend-mode: multiply; background: radial-gradient(36% 44% at 30% 70%, var(--color-11), var(--color-12) 78%); }
+#scenes .sc-copy { position: relative; }
+#scenes .sc-copy > p { margin-top: 18px; max-width: 40ch; color: color-mix(in oklab, var(--color-1) 84%, transparent); }
+#scenes .sc-list { position: relative; margin-top: 30px; border-top: 1px solid color-mix(in oklab, var(--color-1) 18%, transparent); }
+#scenes .sc-item { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 4px 16px; padding: 18px 0 18px 22px; border-bottom: 1px solid color-mix(in oklab, var(--color-1) 18%, transparent); }
+#scenes .sc-item__time { grid-row: span 2; padding-top: 7px; color: var(--color-1); }
+#scenes .sc-item__name { font-size: clamp(21px, 2vw, 27px); }
+#scenes .sc-item__text { color: color-mix(in oklab, var(--color-1) 86%, transparent); font-size: 15px; line-height: 1.5; }
+#scenes .sc-marker { position: absolute; left: 0; top: 20px; width: 4px; height: 32px; background: var(--color-5); opacity: 0; }
+@media (max-width: 900px) {
+  #scenes .sc-stage { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #scenes .sc-photo { aspect-ratio: 16 / 9; }
+  #scenes .sc-copy > p { margin-top: 10px; font-size: 14.5px; line-height: 1.5; }
+  #scenes .sc-list { margin-top: 14px; }
+  #scenes .sc-item { padding: 9px 0 9px 16px; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 2px 10px; }
+  #scenes .sc-item__time { grid-row: auto; padding-top: 6px; }
+  #scenes .sc-item__name { font-size: 19px; }
+  #scenes .sc-item__text { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.45; }
+  #scenes .sc-marker { top: 12px; height: 22px; }
+}
+}

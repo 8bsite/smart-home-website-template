@@ -1,0 +1,25 @@
+/* section:faq: from the HTML version's <style data-8b-part="section:faq"> block */
+@layer template.sections {
+#faq { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); }
+#faq .fq-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: clamp(28px, 4vw, 44px); align-items: start; }
+#faq .fq-item { border-bottom: 1px solid var(--color-6); }
+#faq .fq-item summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 14px 22px 4px; list-style: none; cursor: pointer; isolation: isolate; overflow: hidden; border-radius: var(--radius-3); }
+#faq .fq-item summary::-webkit-details-marker { display: none; }
+#faq .fq-item summary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--color-5) 20%, var(--color-1)); clip-path: circle(0px at calc(100% - 30px) 50%); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1); }
+@media (hover: hover) { #faq .fq-item summary:hover::before { clip-path: circle(140% at calc(100% - 30px) 50%); } }
+#faq .fq-q { font-size: clamp(18px, 1.6vw, 21px); }
+#faq .fq-plus { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--color-5); transition: transform .4s cubic-bezier(.6, 0, .2, 1); }
+#faq .fq-plus::before, #faq .fq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--color-2); }
+#faq .fq-plus::after { transform: rotate(90deg); }
+#faq .fq-item[open] .fq-plus { transform: rotate(45deg); }
+#faq .fq-a { max-width: 62ch; padding: 0 64px 26px 4px; color: var(--color-4); }
+#faq .fq-side { display: grid; gap: 18px; }
+#faq .fq-side .m-frame { aspect-ratio: 4 / 4.3; }
+#faq .fq-side .m-text { color: var(--color-4); }
+#faq .fq-side .m-btn { justify-self: start; }
+@media (max-width: 900px) {
+  #faq .fq-grid { grid-template-columns: minmax(0, 1fr); }
+  #faq .fq-a { padding-right: 8px; }
+  #faq .fq-side .m-frame { aspect-ratio: 16 / 10; }
+}
+}

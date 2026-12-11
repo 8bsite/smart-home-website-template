@@ -1,0 +1,5 @@
+/* scene:scenes: from the HTML version's <style data-8b-part="scene:scenes"> block */
+@layer template.scenes {
+[data-8b-live] #scenes::after { content: ""; display: block; height: var(--scenes-room, 0px); }
+[data-8b-live] #scenes .sc-stage { position: sticky; top: var(--scenes-top, 0px); }
+}

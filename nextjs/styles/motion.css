@@ -1,0 +1,14 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); --ease-expo-out: linear(0, 0.1591, 0.2929, 0.4054, 0.5, 0.5796, 0.6464, 0.7027, 0.75, 0.7898, 0.8232, 0.8513, 0.875, 0.8949, 0.9116, 0.9257, 0.9375, 0.9474, 0.9558, 0.9628, 0.9688, 0.9737, 0.9779, 0.9814, 0.9844, 0.9869, 0.989, 0.9907, 0.9922, 0.9934, 0.9945, 0.9954, 0.9961, 0.9967, 0.9972, 0.9977, 0.998, 0.9984, 0.9986, 0.9988, 1); }
+@property --motion-pane { syntax: '<number>'; inherits: false; initial-value: 50; }
+[data-8b-live] [data-8b-motion~="clear"] .m-reeds { --pane: var(--motion-pane); animation: motion-clear 1s var(--ease-power2-inout) both paused; }
+[data-8b-live] [data-8b-motion~="clear"].is-in .m-reeds { animation-play-state: running; }
+@keyframes motion-clear { 0% { --motion-pane: 100; } 100% { --motion-pane: 50; } }
+[data-8b-live] [data-8b-motion~="rise"] { animation: motion-rise .9s var(--ease-expo-out) backwards paused; }
+[data-8b-live] [data-8b-motion~="rise"].is-in { animation-play-state: running; }
+@keyframes motion-rise { 0% { translate: 0 55%; clip-path: inset(0% 0% 100% 0%); } 100% { translate: 0 0; clip-path: inset(0% 0% -20% 0%); } }
+[data-8b-live] [data-8b-motion~="glow"] { view-timeline: --motion-glow block; view-timeline-inset: 0; }
+[data-8b-live] [data-8b-motion~="glow"] .w { --at: calc(.8 * var(--i) / max(1, var(--n) - 1)); animation: motion-glow linear both; animation-timeline: --motion-glow; animation-range: cover calc(15vh + (50% - 21vh) * var(--at)) cover calc(15vh + (50% - 21vh) * (var(--at) + .2)); }
+@keyframes motion-glow { 0% { opacity: .2; } 100% { opacity: 1; } }
+}

@@ -1,0 +1,11 @@
+/* scene:care: from the HTML version's <style data-8b-part="scene:care"> block */
+@layer template.scenes {
+[data-8b-live] #care .care-log { view-timeline: --care-log block; view-timeline-inset: 0; }
+[data-8b-live] #care .care-rail__fill, [data-8b-live] #care .care-rail__now { animation-timeline: --care-log; animation-range: cover 45vh cover calc(100% - 55vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #care .care-rail__fill { animation-name: care-fill; }
+[data-8b-live] #care .care-rail__now { animation-name: care-now; }
+[data-8b-live] #care .care-entries > .care-entry { animation-name: care-entry; animation-timeline: --care-log; animation-range: cover calc(45vh + (100% - 100vh) * var(--care-at, 0)) cover calc(45vh + (100% - 100vh) * (var(--care-at, 0) + .05)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+@keyframes care-fill { 0% { scale: 1 0; } 100% { scale: 1 1; } }
+@keyframes care-now { 0% { translate: 0px calc(-1 * var(--care-rail, 0px)); } 100% { translate: 0px 0px; } }
+@keyframes care-entry { 0% { opacity: .3; } 100% { opacity: 1; } }
+}

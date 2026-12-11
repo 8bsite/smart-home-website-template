@@ -1,0 +1,41 @@
+/* scene:houses: from the HTML version's <style data-8b-part="scene:houses"> block */
+@property --houses-pane { syntax: '<number>'; inherits: true; initial-value: 100; }
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #houses .houses__list > .house { position: sticky; top: calc(var(--navigation-h, 72px) + 20px); }
+  [data-8b-live] #houses .houses__list > .house:nth-child(2) { top: calc(var(--navigation-h, 72px) + 34px); }
+  [data-8b-live] #houses .houses__list > .house:nth-child(3) { top: calc(var(--navigation-h, 72px) + 48px); }
+  [data-8b-live] #houses .houses__list > .house:nth-child(4) { top: calc(var(--navigation-h, 72px) + 62px); }
+  [data-8b-live] #houses .houses__list > .house:nth-child(5) { top: calc(var(--navigation-h, 72px) + 76px); }
+  [data-8b-live] #houses .houses__list > .house:nth-child(6) { top: calc(var(--navigation-h, 72px) + 90px); }
+}
+}
+@layer template.scenes {
+[data-8b-live] #houses { timeline-scope: --houses-t1, --houses-t2, --houses-t3; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(2) { view-timeline: --houses-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(3) { view-timeline: --houses-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(4) { view-timeline: --houses-t3 block; view-timeline-inset: 0; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(-n+3) > .house__card > .m-frame > .m-reeds { animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t1; transform: none; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t1; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t1; --pane: var(--houses-pane); }
+[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t2; transform: none; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t2; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t2; --pane: var(--houses-pane); }
+[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card { animation-name: houses-article-house-card-scale; animation-timeline: --houses-t3; transform: none; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade { animation-name: houses-span-house-shade-opacity; animation-timeline: --houses-t3; }
+[data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-name: houses-span-m-reeds---pane; animation-timeline: --houses-t3; --pane: var(--houses-pane); }
+@keyframes houses-article-house-card-scale { 0% { scale: 1; } 100% { scale: 0.93; } }
+@keyframes houses-span-house-shade-opacity { 0% { opacity: 0; } 100% { opacity: 0.6; } }
+@keyframes houses-span-m-reeds---pane { 0% { --houses-pane: 50; } 100% { --houses-pane: 100; } }
+@media (min-width: 761px) {
+  [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 106px); }
+  [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 120px); }
+  [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 134px); }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(1) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 98px); }
+  [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(2) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 112px); }
+  [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .house__shade, [data-8b-live] #houses .houses__list > li:nth-of-type(3) > .house__card > .m-frame > .m-reeds { animation-range: cover 0% cover calc(100vh - 126px); }
+}
+}

@@ -1,0 +1,19 @@
+/* section:systems: from the HTML version's <style data-8b-part="section:systems"> block */
+@layer template.sections {
+#systems { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); }
+#systems .sys-stage { display: grid; gap: clamp(28px, 4vw, 44px); }
+#systems .sys-row { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--color-6); border-radius: var(--radius-2); overflow: clip; }
+#systems .sys-col { position: relative; display: flex; flex-direction: column; padding: 18px 18px 22px; background: var(--color-1); border-left: 1px solid var(--color-6); }
+#systems .sys-col:first-child { border-left-color: transparent; }
+#systems .sys-col > :not(.sys-col__haze) { position: relative; z-index: 1; }
+#systems .sys-col__haze { position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in oklab, var(--color-10) 26%, var(--color-1)) 0%, color-mix(in oklab, var(--color-8) 9%, var(--color-1)) 55%, var(--color-3) 100%); }
+#systems .sys-col__photo { aspect-ratio: 1 / 1.05; }
+#systems .sys-col__title { margin-top: 20px; font-size: clamp(20px, 1.75vw, 24px); transform-origin: 0 0; }
+#systems .sys-col__text { margin-top: 10px; color: var(--color-4); font-size: 15px; line-height: 1.55; }
+#systems .sys-col__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 18px; }
+@media (max-width: 1023px) {
+  #systems .sys-row { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px 24px; border: 0; border-radius: 0; overflow: visible; }
+  #systems .sys-col { padding: 0; border-left: 0; }
+  #systems .sys-col__photo { aspect-ratio: 4 / 3; }
+}
+}

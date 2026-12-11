@@ -1,0 +1,14 @@
+/* section:stories: from the HTML version's <style data-8b-part="section:stories"> block */
+@layer template.sections {
+#stories { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-12); color: var(--color-1); }
+#stories .st-viewport { margin-top: clamp(32px, 4vw, 48px); }
+#stories .st-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 14px; }
+#stories .st-card { position: relative; aspect-ratio: 3 / 4.15; border-radius: var(--radius-2); overflow: hidden; background: var(--color-2); }
+#stories .st-card .m-frame { position: absolute; inset: 0; border-radius: 0; }
+#stories .st-card .m-reeds { --pane: 0; }
+#stories .st-band { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; padding: 18px; border-radius: var(--radius-3); background: color-mix(in oklab, var(--color-12) 86%, transparent); }
+#stories .st-quote { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.28; letter-spacing: -0.02em; }
+#stories .st-who { display: grid; margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--color-1) 28%, transparent); }
+#stories .st-who strong { font-weight: 600; }
+#stories .st-who span { color: color-mix(in oklab, var(--color-1) 82%, transparent); }
+}

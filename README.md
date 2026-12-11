@@ -27,7 +27,7 @@ Then fill in the angle brackets and give your agent this prompt:
 Read AGENTS.md, then edit index.html. Make this the site for <my installation firm: name, area, systems fitted, plans with prices, time on site, aftercare terms, finished-job count, past houses, customers who agreed to be quoted, who answers the phone, hours, address>. Motion is CSS scroll-driven animation plus the inline motion kit: keep the gate script, the ids, classes and data-8b attributes AGENTS.md lists and four house cards; add no animation library. Set the wordmark's --len to its character count. Never invent prices, promises, reviews or contacts; ask me.
 ```
 
-Vibe coding moves quickest when the agent in Claude Code, Cursor or Codex is handed the facts only the firm knows: prices, time on site, aftercare terms, how many homes are finished, its area, hours and who picks up the phone. Each of these is fictional in the demo, and so are the four houses and the five customers. Change the wordmark and its --len together, and leave the ids, the listed classes and the data-8b-part attributes as they are, together with data-8b-section and data-8b-motion.
+Vibe coding moves quickest when the agent in Claude Code, Cursor or Codex is handed the facts only the firm knows: prices, time on site, aftercare terms, how many homes are finished, its area, hours and who picks up the phone. Each of these is fictional in the demo, and so are the four houses and the five customers. Change the wordmark and its --len together, and leave the ids, the listed classes and the data-8b-part attributes as they are, together with data-8b-section and data-8b-motion. Its nextjs folder is a [Claude Code Next.js template](https://8b.com/templates/nextjs-for-ai-agents/) that Claude Code reads through its own AGENTS.md.
 
 No agent? Click **[Use this template](https://github.com/new?template_name=smart-home-website-template&template_owner=8bsite)**, edit `index.html` on GitHub and turn on **Settings > Pages**.
 
@@ -73,7 +73,7 @@ Nowhere so far. A script validates the survey fields, empties the form and print
 No library: the pinned scenes are CSS scroll-driven animations helped by a short inline script, 31 KB gzipped against 75 KB. In Firefox now the sections appear already laid out, and only the opening's glow blobs keep drifting; with reduced motion only the navigation bar hiding and the button fills move. Keep four house cards: CSS stacks exactly four.
 
 **Can an electrician use it as an electrician website template?**  
-Partly. For website design for electricians who fit lighting, heating or security controls and sell fixed plans, the structure, [plans and contact on a single scroll](https://8b.com/templates/one-page/), fits. The text and prices need rewriting, and an electrician website design built around fault-finding must add an emergency block and night line. UK prices and places are demo content.
+Partly. For website design for electricians who fit lighting, heating or security controls and sell fixed plans, the structure, a [one page website](https://8b.com/templates/one-page/) with plans and contact on a single scroll, fits. The text and prices need rewriting, and an electrician website design built around fault-finding must add an emergency block and night line. UK prices and places are demo content.
 
 ## Is it the right base?
 
@@ -83,6 +83,15 @@ Choose it for a firm that sells fixed-price plans and long aftercare in a calm, 
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, email, form) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/smart-home-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

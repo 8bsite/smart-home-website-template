@@ -1,0 +1,53 @@
+/* system: from the HTML version's <style data-8b-part="system"> block */
+@layer template.atoms {
+.m-text { font-family: var(--font-2); font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: 0; text-transform: none; font-style: normal; }
+.m-text-2 { font-family: var(--font-1); font-size: clamp(36px, 4.6vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; text-transform: none; font-style: normal; }
+.m-text-3 { font-family: var(--font-1); font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-transform: none; font-style: normal; }
+.m-text-4 { font-family: var(--font-2); font-size: 12.5px; font-weight: 600; line-height: 1.3; letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; }
+.m-text-5 { font-family: var(--font-1); font-size: clamp(24px, 3vw, 42px); font-weight: 500; line-height: 1.14; letter-spacing: -0.035em; text-transform: none; font-style: normal; }
+.m-text-6 { font-family: var(--font-1); font-size: 120px; font-weight: 500; line-height: 0.86; letter-spacing: -0.065em; text-transform: none; font-style: normal; }
+.m-text-7 { font-family: var(--font-2); font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-btn, .m-btn-2 { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 8px 0 20px; border-radius: var(--radius-3); font-family: var(--font-2); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; isolation: isolate; overflow: hidden; white-space: nowrap; }
+.m-btn { background: var(--color-7); color: var(--color-1); }
+.m-btn::before, .m-btn-2::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-5); clip-path: circle(0px at calc(100% - 20px) 50%); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1); }
+.m-btn__label { position: relative; transition: color .35s ease; }
+.m-btn__lamp { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-5); color: var(--color-2); transition: background-color .35s ease, color .35s ease; }
+.m-btn__lamp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .m-btn:hover::before, .m-btn-2:hover::before { clip-path: circle(140% at calc(100% - 20px) 50%); }
+  .m-btn:hover .m-btn__label, .m-btn-2:hover .m-btn__label { color: var(--color-2); }
+  .m-btn:hover .m-btn__lamp, .m-btn-2:hover .m-btn__lamp { background: var(--color-2); color: var(--color-5); }
+}
+.m-btn-2 { background: var(--color-1); color: var(--color-2); }
+
+.m-link, .m-link-2 { display: inline; font-family: var(--font-2); font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
+.m-link { color: var(--color-2); }
+@media (hover: hover) {
+  .m-link:hover, .m-link-2:hover { animation: link-sweep .7s cubic-bezier(.6, 0, .2, 1); }
+}
+@keyframes link-sweep { 0% { background-position: 100% 100%; background-size: 100% 1px; } 45% { background-position: 100% 100%; background-size: 0% 1px; } 46% { background-position: 0 100%; background-size: 0% 1px; } 100% { background-position: 0 100%; background-size: 100% 1px; } }
+.m-link-2 { color: var(--color-1); }
+
+.m-icon { position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-3); background: var(--color-1); color: var(--color-2); overflow: hidden; isolation: isolate; }
+.m-icon::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-5); clip-path: circle(0px at 50% 50%); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1); }
+.m-icon svg { width: 20px; height: 20px; fill: currentColor; }
+@media (hover: hover) { .m-icon:hover::before { clip-path: circle(75% at 50% 50%); } }
+
+.m-badge, .m-badge-2 { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--radius-3); font-family: var(--font-2); font-size: 13px; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.m-badge { border: 1px solid var(--color-6); color: var(--color-4); }
+.m-badge-2 { border: 1px solid color-mix(in oklab, var(--color-1) 34%, transparent); color: var(--color-1); }
+
+.m-surface { background: var(--color-1); border: 1px solid var(--color-6); border-radius: var(--radius-2); }
+.m-surface-2 { background: var(--color-3); border-radius: var(--radius-2); }
+
+.m-field { display: block; width: 100%; min-height: 50px; padding: 13px 16px; border: 1px solid var(--color-6); border-radius: var(--radius-3); background: var(--color-1); color: var(--color-2); font-family: var(--font-2); font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0; text-transform: none; transition: border-color .25s ease; }
+textarea.m-field { min-height: 120px; resize: vertical; }
+select.m-field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-4) 50%), linear-gradient(-45deg, transparent 50%, var(--color-4) 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+.m-field::placeholder { color: var(--color-4); }
+.m-field:focus-visible { border-color: var(--color-2); outline-offset: 2px; }
+
+.m-frame { position: relative; display: block; overflow: hidden; border-radius: var(--radius-2); background: var(--color-3); }
+.m-frame > img { width: 100%; height: 100%; object-fit: cover; }
+.m-reeds { --pane: 50; position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(9px) saturate(1.15) brightness(1.03); background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-1) 26%, transparent) 0, transparent 30%, color-mix(in oklab, var(--color-2) 18%, transparent) 92%, color-mix(in oklab, var(--color-1) 12%, transparent) 100%); background-size: clamp(22px, 3.4vw, 46px) 100%; mask-image: linear-gradient(90deg, var(--color-2) calc(var(--pane) * 1%), transparent calc(var(--pane) * 1%)); }
+}

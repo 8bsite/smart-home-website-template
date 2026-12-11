@@ -1,0 +1,11 @@
+/* scene:contact: from the HTML version's <style data-8b-part="scene:contact"> block */
+@layer template.scenes {
+[data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #contact .ct-panel { view-timeline: --contact-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #contact .ct-title { animation-name: contact-h2-ct-title-scale; animation-timeline: --contact-t1; animation-range: cover 8vh cover 70vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #contact .ct-night { animation-name: contact-div-ct-night-opacity; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
+[data-8b-live] #contact .g1, [data-8b-live] #contact .g2 { animation-name: contact-i-glow-translate; animation-timeline: --contact-t2; animation-range: cover 4vh cover 60vh; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+@keyframes contact-h2-ct-title-scale { 0% { scale: 1.32; } 100% { scale: 1; } }
+@keyframes contact-div-ct-night-opacity { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes contact-i-glow-translate { 0% { translate: 24% -18%; } 100% { translate: 0px 0px; } }
+}

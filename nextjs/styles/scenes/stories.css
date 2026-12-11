@@ -1,0 +1,9 @@
+/* scene:stories: from the HTML version's <style data-8b-part="scene:stories"> block */
+@layer template.scenes {
+[data-8b-live] #stories::after { content: ""; display: block; height: var(--stories-room, 0px); }
+[data-8b-live] #stories .st-stage { position: sticky; top: var(--stories-top, 0px); }
+[data-8b-live] #stories .st-viewport { overflow: clip; }
+[data-8b-live] #stories .st-track { display: flex; width: max-content; gap: 16px; }
+[data-8b-live] #stories .st-card { flex: none; width: clamp(272px, 29vw, 390px); }
+[data-8b-live] #stories .st-track::after { content: ""; flex: none; width: max(0px, calc(50vw - var(--space-1) - clamp(272px, 29vw, 390px) / 2 - 16px)); }
+}

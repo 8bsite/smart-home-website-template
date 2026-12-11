@@ -1,0 +1,38 @@
+/* section:plans: from the HTML version's <style data-8b-part="section:plans"> block */
+@layer template.sections {
+#plans { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); }
+#plans .l-head { justify-content: center; text-align: left; }
+#plans .pl-switch { display: flex; justify-content: center; margin: clamp(28px, 4vw, 44px) 0 24px; }
+#plans:not([data-tabs]) .pl-switch { display: none; }
+#plans .pl-tabs { display: inline-flex; border: 1px solid var(--color-2); border-radius: var(--radius-3); overflow: hidden; }
+#plans .pl-tab { position: relative; min-height: 46px; padding: 0 22px; font-size: 15px; font-weight: 600; isolation: isolate; overflow: hidden; transition: color .35s ease; }
+#plans .pl-tab + .pl-tab { border-left: 1px solid var(--color-2); }
+#plans .pl-tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-5); clip-path: circle(0px at calc(100% - 16px) 50%); transition: clip-path .55s cubic-bezier(.6, 0, .2, 1); }
+#plans .pl-tab[aria-selected="true"] { background: var(--color-2); color: var(--color-1); }
+@media (hover: hover) { #plans .pl-tab:hover::before { clip-path: circle(140% at calc(100% - 16px) 50%); } #plans .pl-tab:hover { color: var(--color-2); } }
+#plans .pl-panels { display: grid; gap: 14px; }
+#plans[data-tabs] .pl-panel { grid-area: 1 / 1; }
+#plans[data-tabs] .pl-panel[hidden] { display: grid; visibility: hidden; }
+#plans .pl-panel { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr); gap: 14px; }
+#plans .pl-features { padding: clamp(20px, 2.4vw, 32px); }
+#plans .pl-features li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 2px 14px; padding: 16px 0; border-bottom: 1px solid var(--color-6); }
+#plans .pl-features li:first-child { padding-top: 0; }
+#plans .pl-features li:last-child { border-bottom: 0; padding-bottom: 0; }
+#plans .pl-features li::before { content: ""; width: 8px; height: 8px; margin-top: 9px; background: var(--color-5); }
+#plans .pl-features .m-text-3 { font-size: 19px; }
+#plans .pl-features .m-text { grid-column: 2; color: var(--color-4); font-size: 15px; line-height: 1.5; }
+#plans .pl-price { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: clamp(20px, 2.4vw, 32px); text-align: center; }
+#plans .pl-price__lead { max-width: 24ch; color: var(--color-4); font-family: var(--font-1); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; }
+#plans .pl-price__value { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--color-6); font-family: var(--font-1); font-size: clamp(48px, 5.6vw, 76px); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+#plans .pl-price__value small { font-family: var(--font-2); font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--color-4); }
+#plans .pl-price .m-text-7 { color: var(--color-4); }
+#plans .pl-price .m-btn { margin-top: 12px; }
+#plans .pl-house { display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 2.4vw, 32px); }
+#plans .pl-house .m-frame { flex: 1; min-height: 220px; }
+#plans .pl-house .m-text-7 { color: var(--color-4); }
+@media (max-width: 1023px) {
+  #plans .pl-panel { grid-template-columns: minmax(0, 1fr); }
+  #plans .pl-house .m-frame { aspect-ratio: 16 / 10; flex: none; min-height: 0; }
+}
+@media (max-width: 520px) { #plans .pl-tab { padding: 0 14px; font-size: 14px; } }
+}

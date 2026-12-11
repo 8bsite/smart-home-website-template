@@ -1,0 +1,8 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@layer template.scenes {
+[data-8b-live] #opening .op-statement, [data-8b-live] #opening .op-facts, [data-8b-live] #opening .op-more, [data-8b-live] #opening .op-photos { animation: opening-up .9s cubic-bezier(.2, .7, .1, 1) backwards; }
+[data-8b-live] #opening .op-facts { animation-delay: .14s; }
+[data-8b-live] #opening .op-more { animation-delay: .22s; }
+[data-8b-live] #opening .op-photos { animation-delay: .3s; }
+@keyframes opening-up { from { transform: translateY(28px); } }
+}

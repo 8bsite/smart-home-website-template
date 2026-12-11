@@ -1,0 +1,19 @@
+/* scene:systems: from the HTML version's <style data-8b-part="scene:systems"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+@media (min-width: 1024px) {
+  [data-8b-live] #systems::after { content: ""; display: block; height: var(--systems-room, 0px); }
+  [data-8b-live] #systems .sys-stage { position: sticky; top: var(--systems-top, 0px); }
+  [data-8b-live] #systems .sys-row .sys-col { will-change: transform; }
+  [data-8b-live] #systems .sys-spill { position: absolute; top: 18px; bottom: 22px; left: 100%; z-index: 1; overflow: hidden; border-radius: var(--radius-2); }
+  [data-8b-live] #systems .sys-spill img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+}
+@media (max-width: 1023px) {
+  [data-8b-live] #systems .sys-spill { display: none; }
+  [data-8b-live] #systems .sys-row > .sys-col { view-timeline: --systems-item block; view-timeline-inset: 0; }
+  [data-8b-live] #systems .sys-row > .sys-col > .m-frame { animation-name: systems-photo; animation-timeline: --systems-item; animation-range: cover 8vh cover 62vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+  [data-8b-live] #systems .sys-row > .sys-col > .m-text-3 { animation-name: systems-title; animation-timeline: --systems-item; animation-range: cover 8vh cover 62vh; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+}
+@keyframes systems-photo { 0% { clip-path: inset(0% 82% 0% 0% round 10px); } 99.998% { clip-path: inset(0% 0% 0% 0% round 10px); } 100% { clip-path: none; } }
+@keyframes systems-title { 0% { translate: calc(18% + 16px) -32px; rotate: -90deg; } 100% { translate: 0 0; rotate: 0deg; } }
+}

@@ -1,0 +1,19 @@
+/* section:footer: from the HTML version's <style data-8b-part="section:footer"> block */
+@layer template.sections {
+#footer { padding: clamp(56px, 7vw, 96px) 0 clamp(20px, 3vw, 36px); background: var(--color-1); }
+#footer .ft-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#footer .ft-col { padding: clamp(20px, 2.4vw, 32px); }
+#footer .ft-col .m-text-3 { font-size: 21px; }
+#footer .ft-col ul { display: grid; gap: 12px; margin-top: 20px; }
+#footer .ft-col address { margin-top: 20px; font-style: normal; color: var(--color-4); }
+#footer .ft-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 28px 0; border-bottom: 1px solid var(--color-6); color: var(--color-4); }
+#footer .ft-mark { display: grid; grid-template-columns: minmax(150px, 0.26fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: end; padding-top: clamp(24px, 3vw, 40px); }
+#footer .ft-photo { aspect-ratio: 4 / 3; }
+#footer .ft-word { container-type: inline-size; }
+#footer .ft-word .m-text-6 { display: block; white-space: nowrap; font-size: calc(100cqi / (var(--len) * 0.46)); }
+@media (max-width: 800px) {
+  #footer .ft-cols { grid-template-columns: minmax(0, 1fr); }
+  #footer .ft-mark { grid-template-columns: minmax(0, 1fr); }
+  #footer .ft-photo { aspect-ratio: 16 / 9; }
+}
+}
