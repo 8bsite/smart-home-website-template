@@ -10,7 +10,7 @@ Smart home website template: one HTML file, free to use, for an installer who pl
 
 <p align="center"><a href="https://8bsite.github.io/smart-home-website-template/"><img src="previews/scroll.gif" alt="Smart home website template: scrolling through the first sections" width="40%"></a><br><sub>Scroll animation</sub></p>
 
-## Use it with Claude Code, Cursor or Codex
+## Use it with Claude Code, Codex, GitHub Copilot or Cursor (Grok Build)
 
 Download the four files into your project folder (`curl.exe` in Windows PowerShell):
 
@@ -69,8 +69,8 @@ No agent? Click **[Use this template](https://github.com/new?template_name=smart
 **Where does the survey request form send its data?**  
 Nowhere so far. A script validates the survey fields, empties the form and prints a thank-you line promising a call inside one working day. To receive requests, wire up Formspree or Netlify Forms the way AGENTS.md explains, or remove the form and its script; either way, match the promise to how quickly you really call back.
 
-**Does the page need GSAP, and what do Firefox visitors or reduced-motion visitors see?**  
-No library: the pinned scenes are CSS scroll-driven animations helped by a short inline script, 31 KB gzipped against 75 KB. In Firefox now the sections appear already laid out, and only the opening's glow blobs keep drifting; with reduced motion only the navigation bar hiding and the button fills move. Keep four house cards: CSS stacks exactly four.
+**Does the page need GSAP, and what do Visitors on older browsers or reduced-motion visitors see?**  
+No library: the pinned scenes are CSS scroll-driven animations helped by a short inline script, 31 KB gzipped against 75 KB. In an older browser the sections appear already laid out, and only the opening's glow blobs keep drifting; with reduced motion only the navigation bar hiding and the button fills move. Keep four house cards: CSS stacks exactly four.
 
 **Can an electrician use it as an electrician website template?**  
 Partly. For website design for electricians who fit lighting, heating or security controls and sell fixed plans, the structure, a [one page website](https://8b.com/templates/one-page/) with plans and contact on a single scroll, fits. The text and prices need rewriting, and an electrician website design built around fault-finding must add an emergency block and night line. UK prices and places are demo content.
@@ -95,9 +95,9 @@ cd my-site && npm install && npm run dev
 
 ## Tech
 
-No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 128 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). Without scroll-driven animations (Firefox today) the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
+No JavaScript libraries: CSS scroll-driven animations and a small inline motion script with its own smooth wheel scrolling, 128 KB, no build step. Chrome and Edge 111+, Safari 16.2+, Firefox 121+ (it uses color-mix(), container query units, :has(), cascade layers, small/dynamic viewport units). The scroll motion plays in Chrome and Edge 138+, Safari 26.2+ and Firefox 159+; in older browsers the scroll motion and the smooth wheel are off and each section shows its finished layout (a load-in or a loop may still play); with "reduce motion" on, the page is complete and nothing moves on its own (hover effects stay).
 
-A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 113 KB; its scroll motion also plays in Firefox. Use one of the two files.
+A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13.0, ScrollTrigger, Lenis 1.3.4 from jsDelivr, 113 KB; its scroll motion also plays in older browsers. Use one of the two files.
 
 ## License
 

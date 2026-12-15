@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Kelvin_House` is 12.
 - The wordmark "Kelvin_House" is one text with an underscore and style="--len:12" (the number of characters) that sizes it to fill the width. Keep the length in step with a new name.
 - The five systems sit side by side through a CSS grid and the systems script reads the columns to build the pinned scene; keep the same markup if you add or remove a system, and the pin length follows the count (0.72 of the screen height each).
@@ -51,10 +51,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - Without JavaScript the Menu button cannot open the overlay and the survey form shows no thank-you line; the tab strip is hidden and all three plans show one after another, and the FAQ opens natively.
-- Without scroll-driven animation support (Firefox today) the page shows its finished layout: no entrance, no pins, the house cards in normal flow and the stories as a grid; only the opening glow blobs still drift. With reduced motion on, the blobs stop too, but the bar still hides on scroll down and links keep their hover sweep.
+- Without scroll-driven animation support (older browsers) the page shows its finished layout: no entrance, no pins, the house cards in normal flow and the stories as a grid; only the opening glow blobs still drift. With reduced motion on, the blobs stop too, but the bar still hides on scroll down and links keep their hover sweep.
 - The house stack is built for exactly four cards: each covered card steps back on its own timeline in CSS :nth-of-type rules, so a fifth card would not stack back unless those rules get a fifth entry.
 - The pinned systems scene works only from 1024 px wide; on phones it is replaced by a lighter reveal per photo.
 - The colour layers over the scenes photo use mix-blend-mode and the reeded glass on the photos uses backdrop-filter blur, which can cost frames on weak phones.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Kelvin House left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Kelvin House left only in class names.
